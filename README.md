@@ -290,10 +290,10 @@ The application uses `@next/third-parties/google` in `app/layout.jsx` alongside 
 | Event Name                                            | Type / Category         | Triggers & Parameters                                                                                                |
 | :---------------------------------------------------- | :---------------------- | :------------------------------------------------------------------------------------------------------------------- |
 | `page_view`                                           | Standard GA4 / GTM      | Automatic on initial load & every SPA client navigation (`page_path`, `page_title`, `page_location`, `language`).    |
-| `generate_lead`                                       | Standard GA4 Conversion | Triggered upon successful submission of `contact_form`, `printing_contact_form`, or `whatsapp_lead_capture`.         |
+| `generate_lead`                                       | Standard GA4 Conversion | Triggered upon successful submission of `contact_form` or `printing_contact_form`.                                   |
 | `contact_form_attempt` / `success` / `error`          | Lead Form Tracking      | Primary contact inquiry form interactions with `company`, `budget`, and `error_type`.                                |
 | `printing_contact_form_attempt` / `success` / `error` | B2B Printing Form       | Printing quotation form interactions with `category` and `quantity`.                                                 |
-| `whatsapp_lead_capture_attempt` / `success`           | WhatsApp Widget Form    | Interactive chat popup lead submission before redirecting to WhatsApp.                                               |
+| `whatsapp_chat_start`                                 | WhatsApp Widget Form    | Visitor opened WhatsApp from the chat popup (intent, not a conversion). No name/company sent — GA4 forbids PII.      |
 | `whatsapp_click`                                      | Conversion Outbound     | Fired on clicking direct WhatsApp CTA buttons across Hero, Contact, Printing, Bintaro, and Footer.                   |
 | `phone_call_click`                                    | Conversion Outbound     | Fired on clicking `tel:+62...` telephone links.                                                                      |
 | `email_inquiry_click`                                 | Conversion Outbound     | Fired on clicking `mailto:...` email links.                                                                          |

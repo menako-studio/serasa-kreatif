@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import { trackForm, trackEngagement } from '@/lib/analytics'
+import { trackEvent, trackEngagement } from '@/lib/analytics'
 import { useLanguage } from '@/components/LanguageContext'
 
 export default function StickyWhatsApp() {
@@ -44,10 +44,6 @@ export default function StickyWhatsApp() {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    trackForm('whatsapp_lead_capture', 'attempt', {
-      page_path: pathname,
-    })
-
     // Construct the WhatsApp API message
     const line1 = isIndo ? `Halo Serasa Kreatif! 👋` : `Hello Serasa Kreatif! 👋`
     const line2 = isIndo ? `Nama: ${formData.name}` : `Name: ${formData.name}`
@@ -63,10 +59,11 @@ export default function StickyWhatsApp() {
     const whatsappMessage = encodeURIComponent(combinedMessage)
     const whatsappUrl = `https://api.whatsapp.com/send?phone=6281288971453&text=${whatsappMessage}`
 
-    // Push events using centralized utility
-    trackForm('whatsapp_lead_capture', 'success', {
-      name: formData.name,
-      company: formData.company,
+    // Analytics: no name/company — Google Analytics forbids personally identifiable information.
+    // Opening WhatsApp is only an intent (the visitor may never press send), so it is a chat start,
+    // not a `generate_lead` conversion.
+    trackEvent('whatsapp_chat_start', {
+      event_category: 'Lead',
       page_path: pathname,
     })
 
