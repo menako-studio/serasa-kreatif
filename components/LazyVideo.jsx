@@ -8,7 +8,16 @@ import { useEffect, useRef, useState } from 'react'
  * one of them started downloading on page load, competing with the LCP image and hurting
  * LCP/TBT on mobile connections.
  */
-export default function LazyVideo({ src, className, muted = true, rootMargin = '200px', ...rest }) {
+export default function LazyVideo({
+  src,
+  className,
+  muted = true,
+  rootMargin = '200px',
+  poster,
+  ...rest
+}) {
+  // Convention: every /x/y.mp4 has a /x/y.jpg poster next to it.
+  const posterSrc = poster ?? src?.replace(/\.mp4$/, '.jpg')
   const ref = useRef(null)
   const [active, setActive] = useState(false)
 
@@ -45,6 +54,7 @@ export default function LazyVideo({ src, className, muted = true, rootMargin = '
       ref={ref}
       src={active ? src : undefined}
       preload="none"
+      poster={posterSrc}
       loop
       playsInline
       muted={muted}

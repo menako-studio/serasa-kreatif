@@ -113,7 +113,7 @@ Additional Notes: ${formData.notes || 'None'}
             required
             value={formData.name}
             onChange={handleChange}
-            className="w-full border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:outline-none focus:ring-0"
+            className="w-full border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:ring-0"
             placeholder="Your Name"
           />
         </div>
@@ -132,7 +132,7 @@ Additional Notes: ${formData.notes || 'None'}
             required
             value={formData.company}
             onChange={handleChange}
-            className="w-full border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:outline-none focus:ring-0"
+            className="w-full border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:ring-0"
             placeholder="Your Company Name"
           />
         </div>
@@ -153,7 +153,7 @@ Additional Notes: ${formData.notes || 'None'}
             required
             value={formData.email}
             onChange={handleChange}
-            className="w-full border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:outline-none focus:ring-0"
+            className="w-full border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:ring-0"
             placeholder="name@company.com"
           />
         </div>
@@ -172,7 +172,7 @@ Additional Notes: ${formData.notes || 'None'}
             required
             value={formData.phone}
             onChange={handleChange}
-            className="w-full border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:outline-none focus:ring-0"
+            className="w-full border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:ring-0"
             placeholder="+62 812 xxxx xxxx"
           />
         </div>
@@ -192,7 +192,7 @@ Additional Notes: ${formData.notes || 'None'}
             required
             value={formData.category}
             onChange={handleChange}
-            className="w-full border border-gray-300 bg-white px-4 py-3 transition-all focus:border-primary focus:outline-none focus:ring-0"
+            className="w-full border border-gray-300 bg-white px-4 py-3 transition-all focus:border-primary focus:ring-0"
           >
             <option value="stationery">Corporate Stationery (Cards, letterheads, envelopes)</option>
             <option value="packaging">Custom Packaging & Corrugated Boxes</option>
@@ -215,7 +215,7 @@ Additional Notes: ${formData.notes || 'None'}
             required
             value={formData.quantity}
             onChange={handleChange}
-            className="w-full border border-gray-300 bg-white px-4 py-3 transition-all focus:border-primary focus:outline-none focus:ring-0"
+            className="w-full border border-gray-300 bg-white px-4 py-3 transition-all focus:border-primary focus:ring-0"
           >
             <option value="500">500 pcs (Minimum Tier)</option>
             <option value="1000">1,000 pcs (Standard Wholesale Tier)</option>
@@ -238,7 +238,7 @@ Additional Notes: ${formData.notes || 'None'}
           rows={3}
           value={formData.specs}
           onChange={handleChange}
-          className="w-full resize-none border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:outline-none focus:ring-0"
+          className="w-full resize-none border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:ring-0"
           placeholder="E.g., A5 size, Art Paper 150gsm, Matte Lamination, Spot UV on cover..."
         />
       </div>
@@ -256,7 +256,7 @@ Additional Notes: ${formData.notes || 'None'}
           rows={4}
           value={formData.notes}
           onChange={handleChange}
-          className="w-full resize-none border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:outline-none focus:ring-0"
+          className="w-full resize-none border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:ring-0"
           placeholder="Describe your design readiness, targeted deadlines, or recurring printing needs..."
         />
       </div>

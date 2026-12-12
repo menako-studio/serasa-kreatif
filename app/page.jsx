@@ -5,7 +5,7 @@ export const metadata = buildMetadata({
   title: 'Serasa Kreatif — Agensi Kreatif & Social Media Jakarta',
   absoluteTitle: true,
   description:
-    'Serasa Kreatif: agensi kreatif di Bintaro, Tangerang Selatan. Jasa social media management, branding, iklan digital, produksi video & cetak offset B2B untuk UMKM & korporat di Jabodetabek.',
+    'Agensi kreatif di Bintaro, Tangerang Selatan. Social media management, branding, iklan digital, video, dan cetak offset B2B untuk bisnis di Jabodetabek.',
   path: '',
 })
 

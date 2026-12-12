@@ -5,7 +5,7 @@ import { buildMetadata, IDS, SITE_URL } from '@/lib/seo'
 export const metadata = buildMetadata({
   title: 'Konsultasi Gratis — Agensi Kreatif Jakarta',
   description:
-    'Hubungi Serasa Kreatif untuk konsultasi gratis. Agensi kreatif di Bintaro, Tangerang Selatan, melayani Jakarta & Jabodetabek. Mulai proyek branding dan social media Anda hari ini.',
+    'Konsultasi gratis dengan Serasa Kreatif, agensi kreatif di Bintaro untuk Jakarta dan Jabodetabek. Ceritakan kebutuhan branding dan social media Anda.',
   path: '/contact',
 })
 

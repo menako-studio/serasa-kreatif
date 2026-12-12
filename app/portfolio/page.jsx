@@ -8,7 +8,7 @@ import { buildMetadata, IDS, SITE_URL } from '@/lib/seo'
 export const metadata = buildMetadata({
   title: 'Portofolio — Hasil Kerja Agensi Kreatif',
   description:
-    'Lihat portofolio Serasa Kreatif: hasil kampanye social media, branding, dan iklan digital yang sukses untuk UMKM & korporat. Studi kasus nyata dari agensi kreatif Bintaro, Jakarta.',
+    'Portofolio Serasa Kreatif: studi kasus kampanye social media, branding, dan iklan digital untuk UMKM dan korporat dari agensi kreatif Bintaro.',
   path: '/portfolio',
 })
 

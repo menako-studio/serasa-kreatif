@@ -29,7 +29,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="border-primary-dark bg-primary border-t text-white">
+    <footer className="border-t border-primary-dark bg-primary text-white">
       <div className="container-custom py-12">
         <div className="mb-12 grid grid-cols-2 gap-8 md:grid-cols-3">
           {/* Contact Info */}
@@ -45,7 +45,7 @@ export default function Footer() {
                   type="tel"
                   label="footer_phone"
                   location="footer"
-                  className="hover:text-accent transition-colors"
+                  className="transition-colors hover:text-accent"
                 >
                   +62 812-8897-1453
                 </TrackedLink>
@@ -56,7 +56,7 @@ export default function Footer() {
                   type="email"
                   label="footer_email"
                   location="footer"
-                  className="hover:text-accent transition-colors"
+                  className="transition-colors hover:text-accent"
                 >
                   serasakreatif.id@gmail.com
                 </TrackedLink>
@@ -69,9 +69,10 @@ export default function Footer() {
                   location="footer"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-accent text-gray-300 underline transition-colors"
+                  className="text-gray-300 underline transition-colors hover:text-accent"
                 >
-                  📍 Google Maps Location
+                  <span aria-hidden="true">📍</span>{' '}
+                  {isIndo ? 'Lokasi di Google Maps' : 'Google Maps Location'}
                 </TrackedLink>
                 <TrackedLink
                   href="https://share.google/13159QdwsmxTI0F4g"
@@ -80,7 +81,7 @@ export default function Footer() {
                   location="footer"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-accent text-gray-300 underline transition-colors"
+                  className="text-gray-300 underline transition-colors hover:text-accent"
                 >
                   ⭐ Google Business Profile
                 </TrackedLink>
@@ -90,7 +91,9 @@ export default function Footer() {
 
           {/* Social */}
           <div>
-            <div className="mb-4 text-sm uppercase tracking-wider text-gray-200">SOCIAL</div>
+            <div className="mb-4 text-sm uppercase tracking-wider text-gray-200">
+              {isIndo ? 'MEDIA SOSIAL' : 'SOCIAL'}
+            </div>
             <div className="space-y-2 text-sm">
               <TrackedLink
                 href="https://www.instagram.com/serasakreatif.id/"
@@ -99,7 +102,7 @@ export default function Footer() {
                 location="footer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent block text-white transition-colors"
+                className="block text-white transition-colors hover:text-accent"
               >
                 Instagram
               </TrackedLink>
@@ -110,7 +113,7 @@ export default function Footer() {
                 location="footer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent block text-white transition-colors"
+                className="block text-white transition-colors hover:text-accent"
               >
                 TikTok
               </TrackedLink>
@@ -121,7 +124,7 @@ export default function Footer() {
                 location="footer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent block text-white transition-colors"
+                className="block text-white transition-colors hover:text-accent"
               >
                 YouTube
               </TrackedLink>
@@ -132,7 +135,7 @@ export default function Footer() {
                 location="footer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent block text-white transition-colors"
+                className="block text-white transition-colors hover:text-accent"
               >
                 LinkedIn
               </TrackedLink>
@@ -142,7 +145,7 @@ export default function Footer() {
           {/* Open Roles */}
           <div>
             <div className="mb-4 text-sm uppercase tracking-wider text-gray-200">
-              {dict?.footer?.linkCareers ? 'KARIER' : 'CAREER'}
+              {isIndo ? 'KARIER' : 'CAREERS'}
             </div>
             <div className="space-y-2 text-sm">
               <TrackedLink
@@ -152,7 +155,7 @@ export default function Footer() {
                 location="footer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent block text-white transition-colors"
+                className="block text-white transition-colors hover:text-accent"
               >
                 {dict?.footer?.linkCareers || 'Join Our Team'}
               </TrackedLink>
@@ -167,7 +170,7 @@ export default function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="hover:text-accent text-gray-200 transition-colors"
+                  className="text-gray-200 transition-colors hover:text-accent"
                 >
                   {link.name}
                 </Link>
@@ -177,17 +180,17 @@ export default function Footer() {
         </nav>
 
         {/* Bottom Bar */}
-        <div className="border-primary-dark flex flex-col items-center justify-between gap-4 border-t pt-8 text-xs text-white md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-primary-dark pt-8 text-xs text-white md:flex-row">
           <p>
             © {new Date().getFullYear()} PT SELARAS MAKMUR PERKASA.{' '}
-            {dict?.footer?.copyright ? 'HAK CIPTA DILINDUNGI.' : 'ALL RIGHTS RESERVED.'}
+            {isIndo ? 'HAK CIPTA DILINDUNGI.' : 'ALL RIGHTS RESERVED.'}
           </p>
           <div className="flex gap-6">
             {footerLinks.legal.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="hover:text-accent uppercase transition-colors"
+                className="uppercase transition-colors hover:text-accent"
               >
                 {link.name}
               </Link>

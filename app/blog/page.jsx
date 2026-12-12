@@ -5,7 +5,7 @@ import { buildMetadata, IDS, SITE_URL } from '@/lib/seo'
 export const metadata = buildMetadata({
   title: 'Blog & Tips Social Media dan Branding',
   description:
-    'Artikel, panduan, dan insight dari Serasa Kreatif tentang agensi kreatif, social media management, branding, dan digital marketing untuk bisnis di Jakarta dan Jabodetabek.',
+    'Artikel dan panduan dari Serasa Kreatif tentang agensi kreatif, social media management, branding, dan digital marketing untuk bisnis di Jakarta.',
   path: '/blog',
 })
 
@@ -99,12 +99,12 @@ export default function BlogPage() {
             {articles.map((article) => (
               <article
                 key={article.slug}
-                className="border-primary group flex flex-col border-t-4 pt-6"
+                className="group flex flex-col border-t-4 border-primary pt-6"
               >
                 <p className="mb-3 text-xs font-bold uppercase tracking-wider text-gray-500">
                   {article.category} · <time dateTime={article.date}>{article.dateLabel}</time>
                 </p>
-                <h2 className="text-primary mb-3 font-sans text-xl font-bold leading-tight tracking-tight">
+                <h2 className="mb-3 font-sans text-xl font-bold leading-tight tracking-tight text-primary">
                   <Link href={`/blog/${article.slug}`} className="hover:underline">
                     {article.title}
                   </Link>
@@ -114,7 +114,7 @@ export default function BlogPage() {
                 </p>
                 <Link
                   href={`/blog/${article.slug}`}
-                  className="text-primary text-sm font-bold uppercase tracking-wider underline"
+                  className="text-sm font-bold uppercase tracking-wider text-primary underline"
                 >
                   Baca Artikel
                 </Link>
@@ -125,7 +125,7 @@ export default function BlogPage() {
           <div className="mt-16 border-t border-gray-200 pt-8">
             <p className="text-gray-700">
               Mencari agensi kreatif di Bintaro?{' '}
-              <Link href="/agensi-kreatif-bintaro" className="text-primary font-bold underline">
+              <Link href="/agensi-kreatif-bintaro" className="font-bold text-primary underline">
                 Lihat layanan kami untuk Bintaro &amp; Tangerang Selatan
               </Link>
               .

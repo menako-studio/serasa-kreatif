@@ -140,7 +140,7 @@ export default function HomePageClient() {
             <SectionDescription className="text-gray-900">
               {servicesData.sectionIntro || servicesData.sectionSubhead}
             </SectionDescription>
-            <p className="text-brand-pink mt-4 text-sm">
+            <p className="mt-4 text-sm text-brand-pink-text">
               {isIndo ? 'Lihat bagaimana kami dapat membantu.' : 'See how we can help.'}
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function HomePageClient() {
       {/* Guides & local landing page — crawlable internal links (server-rendered in the HTML) */}
       <section className="section-padding bg-neutral-50">
         <div className="container-custom">
-          <h2 className="text-primary mb-8 font-sans text-2xl font-black uppercase tracking-tight md:text-3xl">
+          <h2 className="mb-8 font-sans text-2xl font-black uppercase tracking-tight text-primary md:text-3xl">
             {isIndo ? 'Panduan & Insight Agensi Kreatif' : 'Guides & Insights'}
           </h2>
           <div className="grid gap-6 md:grid-cols-2">
@@ -166,9 +166,9 @@ export default function HomePageClient() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="hover:border-primary group block border border-neutral-200 bg-white p-6 transition-colors"
+                  className="group block border border-neutral-200 bg-white p-6 transition-colors hover:border-primary"
                 >
-                  <h3 className="text-primary mb-2 font-sans text-lg font-bold group-hover:underline">
+                  <h3 className="mb-2 font-sans text-lg font-bold text-primary group-hover:underline">
                     {copy.title}
                   </h3>
                   <p className="text-sm text-neutral-600">{copy.desc}</p>
@@ -180,13 +180,13 @@ export default function HomePageClient() {
       </section>
 
       {/* Join Section */}
-      <section className="section-padding bg-brand-teal text-white">
+      <section className="section-padding bg-brand-teal text-primary">
         <div className="container-custom">
           <div className="max-w-4xl">
             <SectionHeading>
               {isIndo ? 'Mencari Partner Kreatif?' : 'Looking for a Creative Partner?'}
             </SectionHeading>
-            <SectionDescription className="mb-8 text-white">
+            <SectionDescription className="mb-8 text-primary">
               {isIndo ? 'Mari Tingkatkan Brand Anda.' : "Let's Elevate Your Brand."}
             </SectionDescription>
             <div className="mb-16 grid gap-8 md:grid-cols-3">
@@ -194,10 +194,7 @@ export default function HomePageClient() {
                 <ContactInfoItem key={item.label} {...item} />
               ))}
             </div>
-            <PrimaryButton
-              href="/contact"
-              className="text-primary border-white bg-white hover:text-white"
-            >
+            <PrimaryButton href="/contact" variant="onAccent">
               {contactData.ctaStartProject || "LET'S TALK"}
             </PrimaryButton>
           </div>
@@ -222,18 +219,18 @@ function WorkGrid({ works }) {
 function ContactInfoItem({ label, value, href, isExternal }) {
   return (
     <div>
-      <div className="text-primary mb-2 text-xs font-bold uppercase tracking-wider">{label}</div>
+      <div className="mb-2 text-xs font-bold uppercase tracking-wider text-primary">{label}</div>
       {href ? (
         <Link
           href={href}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
-          className="hover:text-brand-pink text-primary text-lg underline transition-colors"
+          className="text-lg text-primary underline transition-colors hover:no-underline"
         >
           {value}
         </Link>
       ) : (
-        <div className="text-primary text-lg">{value}</div>
+        <div className="text-lg text-primary">{value}</div>
       )}
     </div>
   )

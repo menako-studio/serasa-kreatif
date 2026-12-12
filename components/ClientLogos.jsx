@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/LanguageContext'
 import { useState } from 'react'
 import Image from 'next/image'
 import SectionHeading from './SectionHeading'
@@ -28,6 +29,8 @@ const clients = [
 
 export default function ClientLogos() {
   const [failed, setFailed] = useState({})
+  const { language } = useLanguage()
+  const isIndo = language === 'id'
 
   return (
     <section className="section-padding">
@@ -98,10 +101,13 @@ export default function ClientLogos() {
 
       <div className="container-custom">
         <div className="mb-12">
-          <SectionHeading>Trusted by these IMPACTFUL brands</SectionHeading>
+          <SectionHeading>
+            {isIndo ? 'Dipercaya oleh brand-brand BERDAMPAK' : 'Trusted by these IMPACTFUL brands'}
+          </SectionHeading>
           <SectionDescription>
-            We have partnered with diverse local brands to transform their identity and elevate
-            their digital presence.
+            {isIndo
+              ? 'Kami telah bermitra dengan beragam brand lokal untuk mentransformasi identitas dan meningkatkan kehadiran digital mereka.'
+              : 'We have partnered with diverse local brands to transform their identity and elevate their digital presence.'}
           </SectionDescription>
         </div>
 
@@ -116,7 +122,7 @@ export default function ClientLogos() {
                 <div key={key} className="logo-item">
                   <div className="flex h-14 w-full max-w-[130px] items-center justify-center transition-all duration-300">
                     {isFailed ? (
-                      <span className="text-center text-xs font-medium text-gray-400">
+                      <span className="text-center text-xs font-medium text-gray-600">
                         {client.name}
                       </span>
                     ) : (
@@ -143,7 +149,7 @@ export default function ClientLogos() {
                 <div key={key} className="logo-item">
                   <div className="flex h-14 w-full max-w-[130px] items-center justify-center transition-all duration-300">
                     {isFailed ? (
-                      <span className="text-center text-xs font-medium text-gray-400">
+                      <span className="text-center text-xs font-medium text-gray-600">
                         {client.name}
                       </span>
                     ) : (

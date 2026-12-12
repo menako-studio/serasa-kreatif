@@ -10,24 +10,6 @@
 }
 
 @layer base {
-  .text-brand-yellow {
-    color: var(--brand-yellow) !important;
-  }
-  .bg-brand-yellow {
-    background-color: var(--brand-yellow) !important;
-  }
-  .border-brand-yellow {
-    border-color: var(--brand-yellow) !important;
-  }
-  .text-brand-pink {
-    color: var(--brand-pink) !important;
-  }
-  .bg-brand-pink {
-    background-color: var(--brand-pink) !important;
-  }
-  .border-brand-pink {
-    border-color: var(--brand-pink) !important;
-  }
   html {
     scroll-behavior: smooth;
   }
@@ -134,5 +116,72 @@
 
   .animation-delay-600 {
     animation-delay: 0.6s;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Accessibility baseline
+   --------------------------------------------------------------------------------------------- */
+
+/* Visible keyboard focus everywhere. Components that used `focus:outline-none` had no replacement,
+   so keyboard users lost track of where they were. :focus-visible only shows for keyboard focus. */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* On dark surfaces `currentColor` can be the same colour as the surrounding text; teal reads on navy. */
+.bg-primary :focus-visible,
+.bg-primary-dark :focus-visible {
+  outline-color: #00d6b6;
+}
+
+/* Skip link: first tabbable element, visible only when focused. */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  color: #04104b;
+  outline: 2px solid #04104b;
+  transition: transform 150ms ease-out;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Anchored sections must not hide under the fixed navbar. */
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Motion
+   --------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* The partner-logo marquee must stand still, not jump to its last frame. */
+  .logos-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    transform: none;
   }
 }
