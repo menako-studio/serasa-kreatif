@@ -10,7 +10,9 @@ jobs:
   # Single consolidated, high-performance pipeline job
   pipeline:
     name: 🚀 Build, Test & Audit
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, which the locked Playwright (1.56) cannot install
+    # browsers on. Bump together with @playwright/test.
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
