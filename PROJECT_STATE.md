@@ -93,6 +93,13 @@ serasa-kreatif/
 └── tailwind.config.js           # Brand design system tokens (primary navy `#04104b`, brand-teal `#00d6b6`)
 ```
 
+### Pinned Dependencies (do not bump majors automatically)
+
+- `tailwindcss` stays on **v3** (`postcss.config.mjs` uses the v3 plugin and `globals.css` uses `@tailwind` directives). v4 breaks `next build`.
+- `sanity` **3.x** / `next-sanity` **9.x**: Sanity ≥4 needs React 19.2 and next-sanity ≥13 needs Next 16. On Next 15 + React 18 the build fails (`useEffectEvent`/`Activity` not exported).
+- `.npmrc` `legacy-peer-deps=true` is still required by Sanity 3's own peer ranges, so `npm ci` will NOT catch these breakages — only `next build` does. Always run `npm run build` before merging dependency PRs.
+- `.github/dependabot.yml` ignores semver-major updates for the framework stack. Upgrade Next 16 + React 19.2 + Tailwind v4 + Sanity/next-sanity together as one planned migration.
+
 ### SEO Rendering Rules (do not regress)
 
 - **Never call `useSearchParams()` in the layout tree or wrap the layout in `<Suspense>` for it.** It makes every statically prerendered page ship an empty shell (client-side-render bailout) — this was why the blog posts and the Bintaro landing page were never indexed.
@@ -127,21 +134,21 @@ serasa-kreatif/
 
 ### Analytics Event Taxonomy
 
-| Event Name                                            | Dispatched Via                                                                         | Purpose / Payload                                                           |
-| :---------------------------------------------------- | :------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------- |
-| `page_view`                                           | `AnalyticsTracker.jsx`                                                                 | Triggered on route/query change with `page_path`, `page_title`, `language`. |
-| `generate_lead`                                       | `trackForm('contact_form'/'printing_contact_form'/'whatsapp_lead_capture', 'success')` | Primary standard GA4 conversion event for completed lead capture.           |
-| `contact_form_attempt` / `success` / `error`          | `ContactForm.jsx`                                                                      | Full funnel tracking for general agency inquiries with `company`, `budget`. |
-| `printing_contact_form_attempt` / `success` / `error` | `PrintingContactForm.jsx`                                                              | B2B printing quotation funnel tracking with `category`, `quantity`.         |
-| `whatsapp_lead_capture_attempt` / `success`           | `StickyWhatsApp.jsx`                                                                   | WhatsApp popup lead capture flow.                                           |
-| `whatsapp_click`                                      | `TrackedLink` / `StickyWhatsApp`                                                       | Outbound WhatsApp conversion clicks.                                        |
-| `phone_call_click`                                    | `TrackedLink` / `ContactInfoItem`                                                      | Direct `tel:` phone call clicks.                                            |
-| `email_inquiry_click`                                 | `TrackedLink` / `ContactInfoItem`                                                      | Direct `mailto:` email inquiry clicks.                                      |
-| `outbound_click`                                      | `TrackedLink`                                                                          | External social, review, and maps links.                                    |
-| `video_interaction`                                   | `PrintingReels.jsx` / `CreativeReels.jsx`                                              | Video reel play/pause/mute/unmute engagement.                               |
-| `search`                                              | `CommandPalette.jsx` / `PortfolioFilters.jsx`                                          | Debounced query searches with `search_term`, `results_count`.               |
-| `language_change`                                     | `NavBar.jsx`                                                                           | Indonesian / English toggling.                                              |
-| `user_engagement`                                     | `PortfolioFilters.jsx`, `Hero.jsx`, `CaseStudyCard.jsx`                                | UI filters, slide changes, accordion toggles.                               |
+| Event Name                                            | Dispatched Via                                                 | Purpose / Payload                                                                                                      |
+| :---------------------------------------------------- | :------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| `page_view`                                           | `AnalyticsTracker.jsx`                                         | Triggered on route/query change with `page_path`, `page_title`, `language`.                                            |
+| `generate_lead`                                       | `trackForm('contact_form'/'printing_contact_form', 'success')` | Primary standard GA4 conversion event for completed lead capture.                                                      |
+| `contact_form_attempt` / `success` / `error`          | `ContactForm.jsx`                                              | Full funnel tracking for general agency inquiries with `company`, `budget`.                                            |
+| `printing_contact_form_attempt` / `success` / `error` | `PrintingContactForm.jsx`                                      | B2B printing quotation funnel tracking with `category`, `quantity`.                                                    |
+| `whatsapp_chat_start`                                 | `StickyWhatsApp.jsx`                                           | Visitor opened WhatsApp from the popup (intent only, NOT a `generate_lead`). No name/company is sent: GA4 forbids PII. |
+| `whatsapp_click`                                      | `TrackedLink` / `StickyWhatsApp`                               | Outbound WhatsApp conversion clicks.                                                                                   |
+| `phone_call_click`                                    | `TrackedLink` / `ContactInfoItem`                              | Direct `tel:` phone call clicks.                                                                                       |
+| `email_inquiry_click`                                 | `TrackedLink` / `ContactInfoItem`                              | Direct `mailto:` email inquiry clicks.                                                                                 |
+| `outbound_click`                                      | `TrackedLink`                                                  | External social, review, and maps links.                                                                               |
+| `video_interaction`                                   | `PrintingReels.jsx` / `CreativeReels.jsx`                      | Video reel play/pause/mute/unmute engagement.                                                                          |
+| `search`                                              | `CommandPalette.jsx` / `PortfolioFilters.jsx`                  | Debounced query searches with `search_term`, `results_count`.                                                          |
+| `language_change`                                     | `NavBar.jsx`                                                   | Indonesian / English toggling.                                                                                         |
+| `user_engagement`                                     | `PortfolioFilters.jsx`, `Hero.jsx`, `CaseStudyCard.jsx`        | UI filters, slide changes, accordion toggles.                                                                          |
 
 ---
 

@@ -1,0 +1,41 @@
+# Dependabot config.
+#
+# Why this exists: grouped security PRs bumped tailwindcss 3 -> 4 and sanity 3 -> 6 / next-sanity 9 -> 13.
+# `.npmrc` has `legacy-peer-deps=true` (still required by Sanity 3's own peer ranges), so `npm ci` stayed
+# green while `next build` broke on main from 2026-11-08 until these were pinned back.
+#
+# Major upgrades of the framework stack must be done as one deliberate migration
+# (Next 16 + React 19.2 + Tailwind v4 + Sanity/next-sanity), never as an automated bump.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # 0 = no routine version-update PRs; security updates still run and still respect `ignore` below.
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: next
+        update-types: ['version-update:semver-major']
+      - dependency-name: react
+        update-types: ['version-update:semver-major']
+      - dependency-name: react-dom
+        update-types: ['version-update:semver-major']
+      - dependency-name: tailwindcss
+        update-types: ['version-update:semver-major']
+      - dependency-name: sanity
+        update-types: ['version-update:semver-major']
+      - dependency-name: next-sanity
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@sanity/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: framer-motion
+        update-types: ['version-update:semver-major']
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: eslint-config-next
+        update-types: ['version-update:semver-major']
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns: ['*']
