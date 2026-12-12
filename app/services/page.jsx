@@ -1,6 +1,7 @@
 import ServicesPageClient from './ServicesPageClient'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import { buildMetadata, IDS } from '@/lib/seo'
+import { services } from '@/lib/copy-id'
 
 export const metadata = buildMetadata({
   title: 'Jasa Social Media & Branding Jakarta',
@@ -22,50 +23,15 @@ function ServiceCatalogSchema() {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Layanan Agensi Kreatif Serasa',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Social Media Management',
-            description:
-              'Manajemen akun Instagram & TikTok harian, konten kreatif, dan evaluasi bulanan.',
-          },
+      // Single source of truth: the same list that renders on the page.
+      itemListElement: services.items.map((item) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item.title,
+          description: item.shortDescription,
         },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Brand Strategy & Visual Identity',
-            description: 'Pengembangan identitas merek, pedoman visual, dan positioning bisnis.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Digital Advertising & Performance Marketing',
-            description:
-              'Kampanye iklan Meta Ads & Google Ads berbasis data untuk meningkatkan konversi.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Commercial Video Production & Reels',
-            description: 'Produksi video komersial, reels kreatif, dan company profile.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'B2B Offset Printing & Packaging',
-            description: 'Cetak offset kemasan custom, stationery perusahaan, dan katalog promosi.',
-          },
-        },
-      ],
+      })),
     },
   }
 

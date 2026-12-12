@@ -13,6 +13,9 @@ const showcaseVideos = [
     id: 'HQVQKvZvwLQ',
     title: 'Company Profile Manna Panna',
     description: 'High-quality brand storytelling highlighting culinary excellence and operations.',
+    descriptionId:
+      'Storytelling brand berkualitas tinggi yang menonjolkan keunggulan kuliner dan operasional.',
+    categoryId: 'COMPANY PROFILE',
     category: 'COMPANY PROFILE',
     thumbnail: 'https://img.youtube.com/vi/HQVQKvZvwLQ/maxresdefault.jpg',
   },
@@ -20,6 +23,8 @@ const showcaseVideos = [
     id: 'srfuYzYIECY',
     title: '2nd Anniversary Jobstreet Express',
     description: 'Creative anniversary event recap and brand milestone campaign video.',
+    descriptionId: 'Rekap acara ulang tahun yang kreatif dan video kampanye pencapaian brand.',
+    categoryId: 'KAMPANYE EVENT',
     category: 'EVENT CAMPAIGN',
     thumbnail: 'https://img.youtube.com/vi/srfuYzYIECY/maxresdefault.jpg',
   },
@@ -28,6 +33,9 @@ const showcaseVideos = [
     title: 'TVC BNI Wondr',
     description:
       '15-second television commercial for BNI Wondr featuring QRIS transaction benefits.',
+    descriptionId:
+      'Iklan televisi 15 detik untuk BNI Wondr yang menampilkan manfaat transaksi QRIS.',
+    categoryId: 'IKLAN TELEVISI (TVC)',
     category: 'TV COMMERCIAL (TVC)',
     thumbnail: 'https://img.youtube.com/vi/tfxyoAwjQL0/maxresdefault.jpg',
   },
@@ -130,13 +138,13 @@ export default function VideoShowcase() {
                   <div className="flex flex-grow flex-col justify-between p-6">
                     <div>
                       <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-brand-pink">
-                        {video.category}
+                        {language === 'id' ? video.categoryId : video.category}
                       </span>
                       <h3 className="font-sans text-lg font-black uppercase tracking-tight text-white transition-colors duration-300 group-hover:text-brand-teal">
                         {video.title}
                       </h3>
                       <p className="mt-2 text-sm font-medium leading-relaxed text-white/70">
-                        {video.description}
+                        {language === 'id' ? video.descriptionId : video.description}
                       </p>
                     </div>
 

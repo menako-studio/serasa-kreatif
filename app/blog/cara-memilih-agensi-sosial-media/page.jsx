@@ -67,7 +67,7 @@ export default function ArticleCaraMemilihAgensi() {
             <span>•</span>
             <span>23 Juli 2026</span>
           </div>
-          <h1 className="mb-6 font-sans text-3xl font-black uppercase leading-tight tracking-tight md:text-5xl lg:text-6xl">
+          <h1 className="mb-6 font-sans text-3xl font-black leading-tight tracking-tight md:text-5xl lg:text-6xl">
             7 Tips Cara Memilih Agensi Sosial Media yang Tepat Bagi Bisnis Anda
           </h1>
           <p className="text-lg leading-relaxed text-gray-300 md:text-xl">
