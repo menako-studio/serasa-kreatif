@@ -62,7 +62,7 @@ export default function ArticleCaraMemilihAgensi() {
       {/* Article Header */}
       <section className="bg-primary pb-16 pt-32 text-white md:pt-40 lg:pt-44">
         <div className="container-custom max-w-4xl">
-          <div className="text-brand-teal mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-wider">
+          <div className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-brand-teal">
             <span>Panduan Bisnis</span>
             <span>•</span>
             <span>23 Juli 2026</span>
@@ -88,7 +88,7 @@ export default function ArticleCaraMemilihAgensi() {
               masalah operasional.
             </p>
 
-            <h2 className="text-primary mb-4 text-2xl font-bold">
+            <h2 className="mb-4 text-2xl font-bold text-primary">
               7 Kriteria Memilih Agensi Sosial Media Terbaik
             </h2>
 
@@ -151,8 +151,8 @@ export default function ArticleCaraMemilihAgensi() {
               adalah bukti komitmen layanan mereka.
             </p>
 
-            <div className="border-brand-teal my-10 border-l-4 bg-neutral-50 p-6">
-              <h4 className="text-primary mb-2 font-bold">
+            <div className="my-10 border-l-4 border-brand-teal bg-neutral-50 p-6">
+              <h4 className="mb-2 font-bold text-primary">
                 Siap Berdiskusi Dengan Tim Serasa Kreatif?
               </h4>
               <p className="mb-4 text-sm text-neutral-600">
@@ -163,7 +163,7 @@ export default function ArticleCaraMemilihAgensi() {
                 href="https://api.whatsapp.com/send?phone=6281288971453&text=Halo%20Serasa%20Kreatif%2C%20saya%20membaca%20artikel%207%20tips%20memilih%20agensi%20dan%20inisiatif%20diskusi."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-brand-teal text-primary hover:bg-brand-accent inline-block px-6 py-3 text-sm font-bold uppercase"
+                className="inline-block bg-brand-teal px-6 py-3 text-sm font-bold uppercase text-primary hover:bg-brand-accent"
               >
                 Mulai Diskusi via WhatsApp
               </a>
@@ -174,11 +174,11 @@ export default function ArticleCaraMemilihAgensi() {
           <div className="mt-12 flex justify-between border-t border-neutral-200 pt-6 text-sm">
             <Link
               href="/blog/jasa-social-media-management-jakarta"
-              className="hover:text-brand-pink text-primary font-bold"
+              className="font-bold text-primary hover:text-brand-pink-text"
             >
               ← Panduan Social Media Management
             </Link>
-            <Link href="/blog" className="hover:text-brand-pink text-primary font-bold">
+            <Link href="/blog" className="font-bold text-primary hover:text-brand-pink-text">
               Kembali ke Blog →
             </Link>
           </div>

@@ -16,7 +16,7 @@ function submitLeadForm() {
       <StickyWhatsApp />
     </LanguageProvider>
   )
-  fireEvent.click(screen.getByRole('button', { name: /toggle whatsapp chat box/i }))
+  fireEvent.click(screen.getByRole('button', { name: /whatsapp/i }))
   fireEvent.change(screen.getByPlaceholderText(/alex wijaya/i), { target: { value: NAME } })
   fireEvent.change(screen.getByPlaceholderText(/pt maju jaya/i), { target: { value: COMPANY } })
   fireEvent.change(screen.getByPlaceholderText(/kebutuhan bisnis/i), {
@@ -51,5 +51,41 @@ describe('StickyWhatsApp analytics', () => {
       '_blank',
       'noopener,noreferrer'
     )
+  })
+
+  describe('accessibility', () => {
+    function openPanel() {
+      render(
+        <LanguageProvider>
+          <StickyWhatsApp />
+        </LanguageProvider>
+      )
+      fireEvent.click(screen.getByRole('button', { name: /whatsapp/i }))
+    }
+
+    it('associates every field with its label', () => {
+      openPanel()
+      expect(screen.getByLabelText(/nama anda/i)).toBeInTheDocument()
+      expect(screen.getByLabelText(/nama perusahaan/i)).toBeInTheDocument()
+      expect(screen.getByLabelText(/pesan/i)).toBeInTheDocument()
+    })
+
+    it('exposes the panel as a dialog that Escape closes', () => {
+      openPanel()
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
+      fireEvent.keyDown(document, { key: 'Escape' })
+      expect(screen.queryByRole('dialog')).toBeNull()
+    })
+
+    it('uses 16px+ inputs on mobile so iOS does not zoom the page on focus', () => {
+      openPanel()
+      for (const el of [
+        screen.getByLabelText(/nama anda/i),
+        screen.getByLabelText(/nama perusahaan/i),
+        screen.getByLabelText(/pesan/i),
+      ]) {
+        expect(el.className).toMatch(/\btext-base\b/)
+      }
+    })
   })
 })

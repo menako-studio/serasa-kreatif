@@ -240,9 +240,9 @@ export default function AboutPageClient() {
       </PageSection>
 
       {/* CTA */}
-      <PageSection bgColor="bg-brand-teal text-white" paddingSize="xlarge">
+      <PageSection bgColor="bg-brand-teal text-primary" paddingSize="xlarge">
         <div className="container-custom text-center">
-          <h2 className="text-primary mb-8 font-sans text-4xl font-black uppercase leading-tight tracking-tight md:text-5xl lg:text-6xl">
+          <h2 className="mb-8 font-sans text-4xl font-black uppercase leading-tight tracking-tight text-primary md:text-5xl lg:text-6xl">
             {isIndo ? (
               <>
                 SIAP UNTUK TUMBUH?
@@ -259,7 +259,7 @@ export default function AboutPageClient() {
           </h2>
           <a
             href="/contact"
-            className="text-primary inline-flex items-center border-2 border-white bg-white px-12 py-5 text-lg font-bold uppercase transition-all duration-300 hover:bg-transparent hover:text-white"
+            className="inline-flex items-center border-2 border-white bg-white px-12 py-5 text-lg font-bold uppercase text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
           >
             {isIndo ? 'Mulai Proyek' : 'Start Project'}
           </a>

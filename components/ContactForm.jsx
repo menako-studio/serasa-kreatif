@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { trackForm } from '@/lib/analytics'
 import { useLanguage } from '@/components/LanguageContext'
@@ -153,10 +154,11 @@ export default function ContactForm() {
             type="text"
             id="name"
             name="name"
+            autoComplete="name"
             required
             value={formData.name}
             onChange={handleChange}
-            className="focus:ring-accent-cyan w-full rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2"
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-primary"
             placeholder={isIndo ? 'Nama Anda' : 'Your Name'}
           />
         </div>
@@ -169,9 +171,10 @@ export default function ContactForm() {
             type="text"
             id="company"
             name="company"
+            autoComplete="organization"
             value={formData.company}
             onChange={handleChange}
-            className="focus:ring-accent-cyan w-full rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2"
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-primary"
             placeholder={isIndo ? 'Nama perusahaan Anda' : 'Your company name'}
           />
         </div>
@@ -186,10 +189,11 @@ export default function ContactForm() {
             type="email"
             id="email"
             name="email"
+            autoComplete="email"
             required
             value={formData.email}
             onChange={handleChange}
-            className="focus:ring-accent-cyan w-full rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2"
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-primary"
             placeholder="your@email.com"
           />
         </div>
@@ -202,10 +206,11 @@ export default function ContactForm() {
             type="tel"
             id="phone"
             name="phone"
+            autoComplete="tel"
             required
             value={formData.phone}
             onChange={handleChange}
-            className="focus:ring-accent-cyan w-full rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2"
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-primary"
             placeholder="+62 812 xxxx xxxx"
           />
         </div>
@@ -220,13 +225,13 @@ export default function ContactForm() {
           name="budget"
           value={formData.budget}
           onChange={handleChange}
-          className="focus:ring-accent-cyan w-full rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2"
+          className="w-full rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-primary"
         >
           <option value="">{isIndo ? 'Pilih kisaran' : 'Select range'}</option>
           <option value="< 10M">{isIndo ? 'Di bawah 10 Juta' : 'Under 10 Million'}</option>
-          <option value="10M - 25M">10 - 25 Million</option>
-          <option value="25M - 50M">25 - 50 Million</option>
-          <option value="50M - 100M">50 - 100 Million</option>
+          <option value="10M - 25M">{isIndo ? '10 - 25 Juta' : '10 - 25 Million'}</option>
+          <option value="25M - 50M">{isIndo ? '25 - 50 Juta' : '25 - 50 Million'}</option>
+          <option value="50M - 100M">{isIndo ? '50 - 100 Juta' : '50 - 100 Million'}</option>
           <option value="> 100M">{isIndo ? 'Di atas 100 Juta' : 'Over 100 Million'}</option>
         </select>
       </div>
@@ -242,7 +247,7 @@ export default function ContactForm() {
           rows={6}
           value={formData.message}
           onChange={handleChange}
-          className="focus:ring-accent-cyan w-full resize-none rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2"
+          className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-primary"
           placeholder={
             isIndo
               ? 'Jelaskan proyek, tujuan, dan linimasa Anda...'
@@ -259,7 +264,11 @@ export default function ContactForm() {
       )}
 
       {submitStatus === 'success' && (
-        <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-green-800">
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-green-800"
+        >
           {isIndo
             ? 'Terima kasih! Kami akan menghubungi Anda dalam waktu 24 jam.'
             : 'Thank you! We will contact you within 24 hours.'}
@@ -267,7 +276,10 @@ export default function ContactForm() {
       )}
 
       {submitStatus === 'error' && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800">
+        <div
+          role="alert"
+          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800"
+        >
           {isIndo
             ? 'Terjadi kesalahan. Silakan coba lagi atau hubungi kami lewat WhatsApp.'
             : 'An error occurred. Please try again or contact us via WhatsApp.'}
@@ -288,8 +300,12 @@ export default function ContactForm() {
 
       <p className="text-center text-sm text-gray-500">
         {isIndo
-          ? 'Dengan mengirimkan formulir ini, Anda menyetujui kebijakan privasi kami.'
-          : 'By submitting this form, you agree to our privacy policy.'}
+          ? 'Dengan mengirimkan formulir ini, Anda menyetujui '
+          : 'By submitting this form, you agree to our '}
+        <Link href="/privacy-policy" className="underline hover:text-primary">
+          {isIndo ? 'kebijakan privasi' : 'privacy policy'}
+        </Link>
+        {isIndo ? ' kami.' : '.'}
       </p>
     </form>
   )

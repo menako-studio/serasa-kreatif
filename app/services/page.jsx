@@ -5,7 +5,7 @@ import { buildMetadata, IDS } from '@/lib/seo'
 export const metadata = buildMetadata({
   title: 'Jasa Social Media & Branding Jakarta',
   description:
-    'Layanan agensi kreatif Serasa Kreatif: social media management, branding, kampanye digital, produksi video, dan cetak offset B2B. Hasil terukur untuk UMKM & korporat di Jabodetabek.',
+    'Layanan social media management, branding, kampanye digital, produksi video, dan cetak offset B2B dengan hasil terukur untuk bisnis di Jabodetabek.',
   path: '/services',
 })
 

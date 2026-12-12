@@ -25,7 +25,7 @@ export default function ServicesPageClient() {
   }
 
   return (
-    <div className="bg-primary min-h-screen">
+    <div className="min-h-screen bg-primary">
       {/* Hero Section */}
       <section className="section-padding pb-20 pt-32 text-white md:pt-40 lg:pt-44">
         <div className="container-custom">
@@ -49,7 +49,7 @@ export default function ServicesPageClient() {
           <div className="mb-12">
             <SectionHeading>{dict?.services?.sectionHeadline || 'WHAT WE DO'}</SectionHeading>
             <SectionDescription>{servicesPageData.servicesIntro}</SectionDescription>
-            <p className="mt-4 text-sm text-gray-400">
+            <p className="mt-4 text-sm text-gray-600">
               {isIndo ? 'Lihat bagaimana kami dapat membantu.' : 'See how we can help.'}
             </p>
           </div>
@@ -71,12 +71,12 @@ export default function ServicesPageClient() {
       </section>
 
       {/* CTA Section */}
-      <section className="section-padding bg-brand-teal border-t border-white/10 py-20 text-white">
+      <section className="section-padding border-t border-white/10 bg-brand-teal py-20 text-white">
         <div className="container-custom text-center">
-          <h2 className="font-display text-primary mb-6 text-4xl font-bold md:text-5xl lg:text-6xl">
+          <h2 className="font-display mb-6 text-4xl font-bold text-primary md:text-5xl lg:text-6xl">
             {isIndo ? 'Siap untuk Mulai?' : 'Ready to Start?'}
           </h2>
-          <p className="text-primary mx-auto mb-8 max-w-2xl text-lg md:text-xl">
+          <p className="mx-auto mb-8 max-w-2xl text-lg text-primary md:text-xl">
             {isIndo
               ? 'Mari diskusikan bagaimana layanan kami dapat membantu brand Anda mencapai tujuannya.'
               : "Let's discuss how our services can help your brand achieve its goals."}
@@ -84,7 +84,7 @@ export default function ServicesPageClient() {
 
           <a
             href="/contact"
-            className="border-primary text-primary hover:text-primary inline-flex items-center border-2 px-8 py-4 font-bold uppercase transition-all duration-300 hover:bg-white"
+            className="inline-flex items-center border-2 border-primary px-8 py-4 font-bold uppercase text-primary transition-all duration-300 hover:bg-white hover:text-primary"
           >
             {dict?.nav?.contact || 'Contact Us'}
           </a>

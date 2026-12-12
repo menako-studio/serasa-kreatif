@@ -5,7 +5,7 @@ import { buildMetadata, IDS, SITE_URL } from '@/lib/seo'
 export const metadata = buildMetadata({
   title: 'Jasa Social Media Management Jakarta 2026',
   description:
-    'Panduan lengkap jasa social media management di Jakarta & Bintaro. Ketahui lingkup kerja, komponen harga, manfaat untuk bisnis, dan cara memilih agensi yang tepat.',
+    'Panduan jasa social media management di Jakarta dan Bintaro: lingkup kerja, komponen harga, manfaat untuk bisnis, dan cara memilih agensi.',
   path: '/blog/jasa-social-media-management-jakarta',
   type: 'article',
   article: {
@@ -21,7 +21,7 @@ function ArticleSchema() {
     '@type': 'BlogPosting',
     headline: 'Jasa Social Media Management Jakarta: Panduan & Estimasi Harga 2026',
     description:
-      'Panduan lengkap jasa social media management di Jakarta & Bintaro. Ketahui lingkup kerja, komponen harga, manfaat untuk bisnis, dan cara memilih agensi yang tepat.',
+      'Panduan jasa social media management di Jakarta dan Bintaro: lingkup kerja, komponen harga, manfaat untuk bisnis, dan cara memilih agensi.',
     author: {
       '@type': 'Organization',
       name: 'Serasa Kreatif',
@@ -62,7 +62,7 @@ export default function ArticleSocialMediaJakarta() {
       {/* Article Header */}
       <section className="bg-primary pb-16 pt-32 text-white md:pt-40 lg:pt-44">
         <div className="container-custom max-w-4xl">
-          <div className="text-brand-teal mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-wider">
+          <div className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-brand-teal">
             <span>Strategi &amp; Bisnis</span>
             <span>•</span>
             <span>23 Juli 2026</span>
@@ -87,7 +87,7 @@ export default function ArticleSocialMediaJakarta() {
               yang dilihat calon pelanggan Anda sebelum mereka memutuskan untuk membeli.
             </p>
 
-            <h2 className="text-primary mb-4 text-2xl font-bold">
+            <h2 className="mb-4 text-2xl font-bold text-primary">
               Apa Itu Jasa Social Media Management?
             </h2>
             <p>
@@ -97,7 +97,7 @@ export default function ArticleSocialMediaJakarta() {
               hingga analisis performa setiap bulan.
             </p>
 
-            <h2 className="text-primary mb-4 text-2xl font-bold">
+            <h2 className="mb-4 text-2xl font-bold text-primary">
               Apa Saja Lingkup Kerja Agensi Social Media?
             </h2>
             <p>
@@ -127,7 +127,7 @@ export default function ArticleSocialMediaJakarta() {
               </li>
             </ul>
 
-            <h2 className="text-primary mb-4 text-2xl font-bold">
+            <h2 className="mb-4 text-2xl font-bold text-primary">
               Faktor yang Mempengaruhi Harga Jasa Social Media Management
             </h2>
             <p>
@@ -145,7 +145,7 @@ export default function ArticleSocialMediaJakarta() {
               <li>Alokasi budget iklan digital (Meta Ads).</li>
             </ol>
 
-            <h2 className="text-primary mb-4 text-2xl font-bold">
+            <h2 className="mb-4 text-2xl font-bold text-primary">
               Mengapa UMKM &amp; Brand Jakarta Memilih Serasa Kreatif?
             </h2>
             <p>
@@ -155,8 +155,8 @@ export default function ArticleSocialMediaJakarta() {
               percetakan B2B) memiliki kehadiran digital yang mengesankan.
             </p>
 
-            <div className="border-brand-teal my-10 border-l-4 bg-neutral-50 p-6">
-              <h4 className="text-primary mb-2 font-bold">Ingin Konsultasi Paket Social Media?</h4>
+            <div className="my-10 border-l-4 border-brand-teal bg-neutral-50 p-6">
+              <h4 className="mb-2 font-bold text-primary">Ingin Konsultasi Paket Social Media?</h4>
               <p className="mb-4 text-sm text-neutral-600">
                 Hubungi tim Serasa Kreatif untuk mendapatkan proposal dan paket harga yang
                 transparan sesuai kebutuhan bisnis Anda.
@@ -165,7 +165,7 @@ export default function ArticleSocialMediaJakarta() {
                 href="https://api.whatsapp.com/send?phone=6281288971453&text=Halo%20Serasa%20Kreatif%2C%20saya%20tertarik%20dengan%20jasa%20social%20media%20management."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-brand-teal text-primary hover:bg-brand-accent inline-block px-6 py-3 text-sm font-bold uppercase"
+                className="inline-block bg-brand-teal px-6 py-3 text-sm font-bold uppercase text-primary hover:bg-brand-accent"
               >
                 Konsultasi Paket via WhatsApp
               </a>
@@ -176,13 +176,13 @@ export default function ArticleSocialMediaJakarta() {
           <div className="mt-12 flex justify-between border-t border-neutral-200 pt-6 text-sm">
             <Link
               href="/blog/apa-itu-agensi-kreatif"
-              className="hover:text-brand-pink text-primary font-bold"
+              className="font-bold text-primary hover:text-brand-pink-text"
             >
               ← Apa Itu Agensi Kreatif
             </Link>
             <Link
               href="/blog/cara-memilih-agensi-sosial-media"
-              className="hover:text-brand-pink text-primary font-bold"
+              className="font-bold text-primary hover:text-brand-pink-text"
             >
               Cara Memilih Agensi Sosial Media →
             </Link>

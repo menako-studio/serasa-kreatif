@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useLanguage } from '@/components/LanguageContext'
@@ -11,6 +11,7 @@ export default function Hero() {
   const { language, dict } = useLanguage()
   const hero = dict?.hero || {}
   const [currentSlide, setCurrentSlide] = useState(0)
+  const prefersReducedMotion = useReducedMotion()
 
   const handleSlideChange = (index) => {
     trackEngagement('hero_slide_change', {
@@ -60,7 +61,7 @@ export default function Hero() {
       type: 'banner',
       client: 'PREGNANSIA',
       titleId: 'TINGKAT PENUTUPAN 50% MELALUI KAMPANYE HYPERLOCAL',
-      titleEn: '50% CLOSING RATE VIA HIGHERLOCAL ADS',
+      titleEn: '50% CLOSING RATE VIA HYPERLOCAL ADS',
       tagId: 'Pemasaran Hyperlocal',
       tagEn: 'Hyperlocal Marketing',
       categoryId: 'PEMASARAN DIGITAL & MEDIA SOSIAL',
@@ -78,12 +79,16 @@ export default function Hero() {
   const totalSlides = slides.length
 
   // Auto slide effect - resets interval on slide change
+  // (Skipped entirely when the visitor prefers reduced motion: WCAG 2.2.2 — moving content that
+  // starts automatically must be pausable, so we simply do not auto-advance for them.)
   useEffect(() => {
+    if (prefersReducedMotion) return
     const timer = setInterval(() => {
+      if (document.hidden) return
       setCurrentSlide((prev) => (prev + 1) % totalSlides)
     }, 6000)
     return () => clearInterval(timer)
-  }, [currentSlide, totalSlides])
+  }, [currentSlide, totalSlides, prefersReducedMotion])
 
   // Mosaic hook items mapping to respective banner slide indices
   const mosaicItems = [
@@ -136,45 +141,196 @@ export default function Hero() {
   const activeSlide = slides[currentSlide]
 
   return (
-    <section className="bg-primary relative h-auto min-h-[90vh] w-full overflow-hidden text-white md:min-h-screen lg:h-auto lg:min-h-screen">
-      {/* initial={false}: render the first slide in its final state so the H1/LCP is visible in the
+    <MotionConfig reducedMotion="user">
+      <section className="relative h-auto min-h-[90vh] w-full overflow-hidden bg-primary text-white md:min-h-screen lg:h-auto lg:min-h-screen">
+        {/* initial={false}: render the first slide in its final state so the H1/LCP is visible in the
           server HTML instead of waiting for hydration to animate opacity 0 -> 1. */}
-      <AnimatePresence mode="wait" initial={false}>
-        {currentSlide === 0 ? (
-          <motion.div
-            key="slide-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8 }}
-            className="relative flex min-h-screen w-full items-center pb-10 pt-28 lg:min-h-screen lg:pb-12 lg:pt-32 xl:pt-32"
-          >
-            <div className="container-custom w-full">
-              {/* Headline */}
-              <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="mb-6 md:mb-8 lg:mb-8 xl:mb-10"
-              >
-                {/* Slide Indicator in natural flow */}
-                <div className="scrollbar-none mb-4 flex flex-nowrap items-center gap-3 overflow-x-auto whitespace-nowrap pb-1 font-mono text-xs font-semibold tracking-wider md:text-sm lg:mb-5">
+        <AnimatePresence mode="wait" initial={false}>
+          {currentSlide === 0 ? (
+            <motion.div
+              key="slide-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8 }}
+              className="relative flex min-h-screen w-full items-center pb-10 pt-28 lg:min-h-screen lg:pb-12 lg:pt-32 xl:pt-32"
+            >
+              <div className="container-custom w-full">
+                {/* Headline */}
+                <motion.div
+                  initial={false}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6 }}
+                  className="mb-6 md:mb-8 lg:mb-8 xl:mb-10"
+                >
+                  {/* Slide Indicator in natural flow */}
+                  <div className="scrollbar-none mb-4 flex flex-nowrap items-center gap-3 overflow-x-auto whitespace-nowrap pb-1 font-mono text-xs font-semibold tracking-wider md:text-sm lg:mb-5">
+                    {slides.map((_, index) => (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => handleSlideChange(index)}
+                        aria-label={`${language === 'id' ? 'Tampilkan slide' : 'Show slide'} ${index + 1}`}
+                        aria-current={currentSlide === index ? 'true' : undefined}
+                        className="group flex items-center gap-2 py-2"
+                      >
+                        <span
+                          className={
+                            currentSlide === index
+                              ? 'font-bold text-white'
+                              : 'text-white/60 transition-colors group-hover:text-white'
+                          }
+                        >
+                          {`0${index + 1}`}
+                        </span>
+                        {currentSlide === index && !prefersReducedMotion && (
+                          <div className="relative h-[2px] w-8 overflow-hidden rounded-full bg-white/20 md:w-12">
+                            <motion.div
+                              key={currentSlide}
+                              initial={{ x: '-100%' }}
+                              animate={{ x: '0%' }}
+                              transition={{ duration: 6, ease: 'linear' }}
+                              className="absolute inset-0 bg-white"
+                            />
+                          </div>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+
+                  <h1 className="font-sans text-[2.5rem] font-black uppercase leading-[0.9] tracking-tighter md:text-[3.75rem] lg:text-[4.75rem] xl:text-[5.5rem] 2xl:text-[6.5rem]">
+                    {hero.headline}
+                  </h1>
+                  <div className="mt-4 lg:mt-5">
+                    <p className="max-w-md text-xs leading-relaxed text-white/80 sm:text-sm lg:text-base">
+                      {hero.subhead}
+                    </p>
+                  </div>
+                </motion.div>
+
+                {/* Mosaic Grid Hook */}
+                <motion.div
+                  initial={false}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  className="grid grid-cols-8 gap-2 md:gap-3"
+                >
+                  {mosaicItems.map((item) => (
+                    <button
+                      key={item.client}
+                      type="button"
+                      className={`${item.className} group block cursor-pointer text-left`}
+                      onClick={() => handleSlideChange(item.slideIndex)}
+                      aria-label={`${item.client}: ${item.tag}`}
+                    >
+                      <div
+                        className={`relative ${item.aspect} overflow-hidden rounded-xl border border-white/5 bg-neutral-900`}
+                      >
+                        <Image
+                          src={item.image}
+                          alt={item.alt}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          sizes={item.sizes}
+                          priority={item.priority}
+                        />
+                        {/* Gradient Overlay & Content on Hover */}
+                        <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/30 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:p-4">
+                          <span className="mb-1 font-mono text-[9px] font-semibold uppercase tracking-wider text-brand-teal">
+                            {item.tag}
+                          </span>
+                          <span className="block text-xs font-black uppercase leading-tight tracking-tight text-white md:text-sm">
+                            {item.client}
+                          </span>
+                          <span className="mt-1 flex items-center gap-1 text-[10px] text-white/60">
+                            {language === 'id' ? 'Lihat Slide →' : 'View Slide →'}
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+
+                  {/* Beige text block linking to Portfolio */}
+                  <div className="col-span-4 md:col-span-2">
+                    <Link href="/portfolio" className="group block h-full">
+                      <div className="relative flex aspect-[4/3] h-full items-center justify-center rounded-xl bg-amber-50 p-6 transition-all duration-300 hover:bg-brand-pink group-hover:bg-brand-pink lg:aspect-[16/10]">
+                        <div className="text-center">
+                          <p className="font-sans text-xs font-black uppercase tracking-wider text-primary transition-colors duration-300 group-hover:text-white md:text-sm">
+                            {language === 'id' ? 'Semua Proyek' : 'All Projects'}
+                          </p>
+                          <span className="mt-1 block text-[10px] text-primary/60 transition-colors duration-300 group-hover:text-white/80">
+                            {language === 'id' ? 'Lihat Portofolio →' : 'View Portfolio →'}
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key={`slide-${currentSlide}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8 }}
+              className={`absolute inset-0 h-full w-full ${activeSlide.bgColor || 'bg-primary'}`}
+            >
+              {/* Top dark gradient overlay for header navigation readability */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/50 to-transparent" />
+
+              {/* Background image Mobile */}
+              <div className="absolute inset-x-0 bottom-0 top-20 block md:hidden">
+                <Image
+                  src={activeSlide.imageMobile}
+                  alt={activeSlide.alt}
+                  fill
+                  style={{ objectFit: 'contain' }}
+                  sizes="100vw"
+                  className="animate-fade-in"
+                  priority
+                />
+              </div>
+              {/* Background image Desktop */}
+              <div className="absolute inset-x-0 bottom-0 top-24 hidden md:block">
+                <Image
+                  src={activeSlide.imageDesktop}
+                  alt={activeSlide.alt}
+                  fill
+                  style={{ objectFit: 'contain' }}
+                  sizes="100vw"
+                  className="animate-fade-in"
+                  priority
+                />
+              </div>
+
+              {/* Subtle Gradient Overlay at the bottom */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+
+              {/* Bottom-left overlay badge & indicators */}
+              <div className="absolute bottom-12 left-6 z-20 flex flex-col gap-4 md:bottom-16 md:left-12 lg:left-16">
+                {/* Slide Indicator */}
+                <div className="scrollbar-none flex flex-nowrap items-center gap-3 overflow-x-auto whitespace-nowrap pb-1 font-mono text-xs font-semibold tracking-wider md:text-sm">
                   {slides.map((_, index) => (
                     <button
                       key={index}
+                      type="button"
                       onClick={() => handleSlideChange(index)}
-                      className="group flex items-center gap-2 focus:outline-none"
+                      aria-label={`${language === 'id' ? 'Tampilkan slide' : 'Show slide'} ${index + 1}`}
+                      aria-current={currentSlide === index ? 'true' : undefined}
+                      className="group flex items-center gap-2 py-2"
                     >
                       <span
                         className={
                           currentSlide === index
                             ? 'font-bold text-white'
-                            : 'text-white/40 transition-colors group-hover:text-white/80'
+                            : 'text-white/60 transition-colors group-hover:text-white'
                         }
                       >
                         {`0${index + 1}`}
                       </span>
-                      {currentSlide === index && (
+                      {currentSlide === index && !prefersReducedMotion && (
                         <div className="relative h-[2px] w-8 overflow-hidden rounded-full bg-white/20 md:w-12">
                           <motion.div
                             key={currentSlide}
@@ -189,164 +345,23 @@ export default function Hero() {
                   ))}
                 </div>
 
-                <h1 className="font-sans text-[2.5rem] font-black uppercase leading-[0.9] tracking-tighter md:text-[3.75rem] lg:text-[4.75rem] xl:text-[5.5rem] 2xl:text-[6.5rem]">
-                  {hero.headline}
-                </h1>
-                <div className="mt-4 lg:mt-5">
-                  <p className="max-w-md text-xs leading-relaxed text-white/80 sm:text-sm lg:text-base">
-                    {hero.subhead}
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Mosaic Grid Hook */}
-              <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="grid grid-cols-8 gap-2 md:gap-3"
-              >
-                {mosaicItems.map((item) => (
-                  <div
-                    key={item.slideIndex}
-                    className={`${item.className} group cursor-pointer`}
-                    onClick={() => handleSlideChange(item.slideIndex)}
-                  >
-                    <div
-                      className={`relative ${item.aspect} overflow-hidden rounded-xl border border-white/5 bg-neutral-900`}
-                    >
-                      <Image
-                        src={item.image}
-                        alt={item.alt}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        sizes={item.sizes}
-                        priority={item.priority}
-                      />
-                      {/* Gradient Overlay & Content on Hover */}
-                      <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/30 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:p-4">
-                        <span className="text-brand-teal mb-1 font-mono text-[9px] font-semibold uppercase tracking-wider">
-                          {item.tag}
-                        </span>
-                        <h4 className="text-xs font-black uppercase leading-tight tracking-tight text-white md:text-sm">
-                          {item.client}
-                        </h4>
-                        <span className="mt-1 flex items-center gap-1 text-[10px] text-white/60">
-                          {language === 'id' ? 'Lihat Slide →' : 'View Slide →'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-
-                {/* Beige text block linking to Portfolio */}
-                <div className="col-span-4 md:col-span-2">
-                  <Link href="/portfolio" className="group block h-full">
-                    <div className="hover:bg-brand-pink group-hover:bg-brand-pink relative flex aspect-[4/3] h-full items-center justify-center rounded-xl bg-amber-50 p-6 transition-all duration-300 lg:aspect-[16/10]">
-                      <div className="text-center">
-                        <p className="text-primary font-sans text-xs font-black uppercase tracking-wider transition-colors duration-300 group-hover:text-white md:text-sm">
-                          {language === 'id' ? 'Semua Proyek' : 'All Projects'}
-                        </p>
-                        <span className="text-primary/60 mt-1 block text-[10px] transition-colors duration-300 group-hover:text-white/80">
-                          {language === 'id' ? 'Lihat Portofolio →' : 'View Portfolio →'}
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div
-            key={`slide-${currentSlide}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8 }}
-            className={`absolute inset-0 h-full w-full ${activeSlide.bgColor || 'bg-primary'}`}
-          >
-            {/* Top dark gradient overlay for header navigation readability */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/50 to-transparent" />
-
-            {/* Background image Mobile */}
-            <div className="absolute inset-x-0 bottom-0 top-20 block md:hidden">
-              <Image
-                src={activeSlide.imageMobile}
-                alt={activeSlide.alt}
-                fill
-                style={{ objectFit: 'contain' }}
-                sizes="100vw"
-                className="animate-fade-in"
-                priority
-              />
-            </div>
-            {/* Background image Desktop */}
-            <div className="absolute inset-x-0 bottom-0 top-24 hidden md:block">
-              <Image
-                src={activeSlide.imageDesktop}
-                alt={activeSlide.alt}
-                fill
-                style={{ objectFit: 'contain' }}
-                sizes="100vw"
-                className="animate-fade-in"
-                priority
-              />
-            </div>
-
-            {/* Subtle Gradient Overlay at the bottom */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-
-            {/* Bottom-left overlay badge & indicators */}
-            <div className="absolute bottom-12 left-6 z-20 flex flex-col gap-4 md:bottom-16 md:left-12 lg:left-16">
-              {/* Slide Indicator */}
-              <div className="scrollbar-none flex flex-nowrap items-center gap-3 overflow-x-auto whitespace-nowrap pb-1 font-mono text-xs font-semibold tracking-wider md:text-sm">
-                {slides.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => handleSlideChange(index)}
-                    className="group flex items-center gap-2 focus:outline-none"
-                  >
-                    <span
-                      className={
-                        currentSlide === index
-                          ? 'font-bold text-white'
-                          : 'text-white/40 transition-colors group-hover:text-white/80'
-                      }
-                    >
-                      {`0${index + 1}`}
+                {/* Sleek Project Badge (replacing the large overlapping text headers) */}
+                <Link href={activeSlide.link} className="group inline-block">
+                  <div className="flex items-center gap-3 rounded-full border border-white/10 bg-black/40 px-4 py-2.5 shadow-lg backdrop-blur-md transition-all duration-300 hover:border-brand-pink hover:bg-brand-pink">
+                    <span className="text-xs font-black uppercase tracking-wider text-white">
+                      {activeSlide.client}
                     </span>
-                    {currentSlide === index && (
-                      <div className="relative h-[2px] w-8 overflow-hidden rounded-full bg-white/20 md:w-12">
-                        <motion.div
-                          key={currentSlide}
-                          initial={{ x: '-100%' }}
-                          animate={{ x: '0%' }}
-                          transition={{ duration: 6, ease: 'linear' }}
-                          className="absolute inset-0 bg-white"
-                        />
-                      </div>
-                    )}
-                  </button>
-                ))}
+                    <span className="h-3 w-[1px] bg-white/25" />
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-white/85 transition-colors group-hover:text-white">
+                      {language === 'id' ? 'Lihat Proyek →' : 'View Project →'}
+                    </span>
+                  </div>
+                </Link>
               </div>
-
-              {/* Sleek Project Badge (replacing the large overlapping text headers) */}
-              <Link href={activeSlide.link} className="group inline-block">
-                <div className="hover:bg-brand-pink hover:border-brand-pink flex items-center gap-3 rounded-full border border-white/10 bg-black/40 px-4 py-2.5 shadow-lg backdrop-blur-md transition-all duration-300">
-                  <span className="text-xs font-black uppercase tracking-wider text-white">
-                    {activeSlide.client}
-                  </span>
-                  <span className="h-3 w-[1px] bg-white/25" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/85 transition-colors group-hover:text-white">
-                    {language === 'id' ? 'Lihat Proyek →' : 'View Project →'}
-                  </span>
-                </div>
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </section>
+    </MotionConfig>
   )
 }

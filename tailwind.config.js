@@ -12,6 +12,12 @@ const config = {
         primary: '#04104b', // Deep navy - main brand color
         'primary-dark': '#020522', // Darker navy for depth
         'brand-teal': '#00d6b6', // Signature teal from logo
+        // Text-safe variants (WCAG AA on white: >= 4.5:1). Use these for small text on light
+        // surfaces; the base pink/teal fail there (4.0:1 and 1.9:1).
+        'brand-teal-text': '#007a68',
+        'brand-pink': '#f002a3', // Brand pink — fills, borders, large display text
+        'brand-pink-text': '#c8008a',
+        'brand-yellow': '#fdcd10', // Data highlights on navy / pink only, never on white
         'brand-teal-600': '#00b388', // Darker teal for hover states
         'brand-accent': '#00f0c4', // Bright accent
         accent: '#00d6b6',

@@ -5,7 +5,7 @@ import { buildMetadata, IDS, SITE_URL } from '@/lib/seo'
 export const metadata = buildMetadata({
   title: 'Apa Itu Agensi Kreatif? Fungsi & Manfaatnya',
   description:
-    'Panduan lengkap memahami apa itu agensi kreatif (creative agency), bedanya dengan advertising agency biasa, jenis layanan, serta manfaatnya untuk pertumbuhan bisnis Anda.',
+    'Apa itu agensi kreatif? Pahami fungsinya, bedanya dengan advertising agency, jenis layanan, dan manfaatnya untuk pertumbuhan bisnis Anda.',
   path: '/blog/apa-itu-agensi-kreatif',
   type: 'article',
   article: {
@@ -21,7 +21,7 @@ function ArticleSchema() {
     '@type': 'BlogPosting',
     headline: 'Apa Itu Agensi Kreatif? Fungsi, Layanan, dan Manfaat untuk Bisnis Anda',
     description:
-      'Panduan lengkap memahami apa itu agensi kreatif (creative agency), bedanya dengan advertising agency biasa, jenis layanan, serta manfaatnya untuk pertumbuhan bisnis Anda.',
+      'Apa itu agensi kreatif? Pahami fungsinya, bedanya dengan advertising agency, jenis layanan, dan manfaatnya untuk pertumbuhan bisnis Anda.',
     author: {
       '@type': 'Organization',
       name: 'Serasa Kreatif',
@@ -62,7 +62,7 @@ export default function ArticleApaItuAgensiKreatif() {
       {/* Article Header */}
       <section className="bg-primary pb-16 pt-32 text-white md:pt-40 lg:pt-44">
         <div className="container-custom max-w-4xl">
-          <div className="text-brand-teal mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-wider">
+          <div className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-brand-teal">
             <span>Panduan &amp; Edukasi</span>
             <span>•</span>
             <span>23 Juli 2026</span>
@@ -87,7 +87,7 @@ export default function ArticleApaItuAgensiKreatif() {
               yang membedakannya dengan penyedia jasa pemasaran lainnya.
             </p>
 
-            <h2 className="text-primary mb-4 text-2xl font-bold">Pengertian Agensi Kreatif</h2>
+            <h2 className="mb-4 text-2xl font-bold text-primary">Pengertian Agensi Kreatif</h2>
             <p>
               <strong>Agensi kreatif</strong> adalah perusahaan profesional yang menyediakan
               gabungan strategi komunikasi, ide visual, pembuatan konten, dan desain untuk membantu
@@ -100,7 +100,7 @@ export default function ArticleApaItuAgensiKreatif() {
               estetika visual.
             </p>
 
-            <h2 className="text-primary mb-4 text-2xl font-bold">
+            <h2 className="mb-4 text-2xl font-bold text-primary">
               Perbedaan Agensi Kreatif vs Advertising Agency
             </h2>
             <p>
@@ -120,7 +120,7 @@ export default function ArticleApaItuAgensiKreatif() {
               </li>
             </ul>
 
-            <h2 className="text-primary mb-4 text-2xl font-bold">
+            <h2 className="mb-4 text-2xl font-bold text-primary">
               Layanan Utama yang Ditawarkan Agensi Kreatif
             </h2>
             <ol className="list-decimal space-y-3 pl-6">
@@ -142,7 +142,7 @@ export default function ArticleApaItuAgensiKreatif() {
               </li>
             </ol>
 
-            <h2 className="text-primary mb-4 text-2xl font-bold">
+            <h2 className="mb-4 text-2xl font-bold text-primary">
               Manfaat Bermitra dengan Agensi Kreatif Seperti Serasa Kreatif
             </h2>
             <p>
@@ -165,8 +165,8 @@ export default function ArticleApaItuAgensiKreatif() {
               </li>
             </ul>
 
-            <div className="border-brand-teal my-10 border-l-4 bg-neutral-50 p-6">
-              <h4 className="text-primary mb-2 font-bold">Siap Melejitkan Brand Anda?</h4>
+            <div className="my-10 border-l-4 border-brand-teal bg-neutral-50 p-6">
+              <h4 className="mb-2 font-bold text-primary">Siap Melejitkan Brand Anda?</h4>
               <p className="mb-4 text-sm text-neutral-600">
                 Diskusikan kebutuhan branding dan strategi media sosial Anda bersama tim ahli dari
                 Serasa Kreatif Bintaro.
@@ -175,7 +175,7 @@ export default function ArticleApaItuAgensiKreatif() {
                 href="https://api.whatsapp.com/send?phone=6281288971453&text=Halo%20Serasa%20Kreatif%2C%20saya%20membaca%20artikel%20apa-itu-agensi-kreatif%20dan%20ingin%20konsultasi."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-brand-teal text-primary hover:bg-brand-accent inline-block px-6 py-3 text-sm font-bold uppercase"
+                className="inline-block bg-brand-teal px-6 py-3 text-sm font-bold uppercase text-primary hover:bg-brand-accent"
               >
                 Hubungi Kami via WhatsApp
               </a>
@@ -184,12 +184,12 @@ export default function ArticleApaItuAgensiKreatif() {
 
           {/* Navigation to related */}
           <div className="mt-12 flex justify-between border-t border-neutral-200 pt-6 text-sm">
-            <Link href="/blog" className="hover:text-brand-pink text-primary font-bold">
+            <Link href="/blog" className="font-bold text-primary hover:text-brand-pink-text">
               ← Kembali ke Blog
             </Link>
             <Link
               href="/blog/jasa-social-media-management-jakarta"
-              className="hover:text-brand-pink text-primary font-bold"
+              className="font-bold text-primary hover:text-brand-pink-text"
             >
               Panduan Social Media Management →
             </Link>

@@ -54,14 +54,24 @@ Sentry.init({
   replaysSessionSampleRate: 0.05,
   replaysOnErrorSampleRate: 1.0,
 
-  integrations: [
-    Sentry.replayIntegration({
-      // Mask all text content and inputs to protect user privacy
-      maskAllText: false,
-      blockAllMedia: false,
-    }),
-  ],
-
   // Useful for debugging — remove in production or set to false
   debug: false,
 })
+
+// Session Replay is ~40 kB gzip; load it after the page is interactive instead of bundling it
+// into every first load. Only runs where Sentry itself is enabled.
+if (
+  typeof window !== 'undefined' &&
+  process.env.NEXT_PUBLIC_SENTRY_DSN &&
+  process.env.NODE_ENV === 'production'
+) {
+  const loadReplay = async () => {
+    try {
+      const replay = await Sentry.lazyLoadIntegration('replayIntegration')
+      Sentry.addIntegration(replay({ maskAllText: false, blockAllMedia: false }))
+    } catch {
+      // Replay is optional; never break the page if it fails to load.
+    }
+  }
+  window.addEventListener('load', () => setTimeout(loadReplay, 2000), { once: true })
+}

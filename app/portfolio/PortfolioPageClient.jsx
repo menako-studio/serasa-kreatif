@@ -147,7 +147,7 @@ export default function PortfolioPageClient({ works }) {
       {/* Hero Section */}
       <section className="bg-white pb-20 pt-32 md:pt-40 lg:pt-44">
         <div className="container-custom">
-          <h1 className="font-display text-primary mb-16 font-black uppercase">
+          <h1 className="font-display mb-16 font-black uppercase text-primary">
             {isIndo ? 'PORTOFOLIO' : 'PORTFOLIO'}
           </h1>
 
@@ -161,13 +161,13 @@ export default function PortfolioPageClient({ works }) {
 
           {/* Description */}
           <div className="max-w-xl">
-            <p className="text-primary text-lg leading-relaxed">
+            <p className="text-lg leading-relaxed text-primary">
               {isIndo ? (
                 <>
                   Lihat karya terbaik kami dari berbagai layanan dan klien UMKM.{' '}
                   <Link
                     href="/contact"
-                    className="hover:text-brand-pink underline transition-colors"
+                    className="underline transition-colors hover:text-brand-pink-text"
                   >
                     Hubungi
                   </Link>{' '}
@@ -178,7 +178,7 @@ export default function PortfolioPageClient({ works }) {
                   See our best work from various services and SME clients.{' '}
                   <Link
                     href="/contact"
-                    className="hover:text-brand-pink underline transition-colors"
+                    className="underline transition-colors hover:text-brand-pink-text"
                   >
                     Contact
                   </Link>{' '}
@@ -205,7 +205,7 @@ export default function PortfolioPageClient({ works }) {
       {/* Creative Reels Section */}
       <section className="border-t border-gray-200 bg-white py-16">
         <div className="container-custom">
-          <h2 className="font-display text-primary mb-4 text-3xl font-black uppercase">
+          <h2 className="font-display mb-4 text-3xl font-black uppercase text-primary">
             {isIndo ? 'ARAHAN KREATIF & REELS' : 'CREATIVE DIRECTING & REELS'}
           </h2>
           <p className="mb-8 max-w-2xl text-lg text-neutral-600">
@@ -227,7 +227,7 @@ export default function PortfolioPageClient({ works }) {
       <section className="section-padding border-t border-gray-900">
         <div className="container-custom">
           <div className="max-w-2xl">
-            <p className="text-brand-pink mb-8 text-xl leading-relaxed md:text-2xl">
+            <p className="mb-8 text-xl leading-relaxed text-brand-pink-text md:text-2xl">
               {isIndo
                 ? 'Punya ide untuk bisnis, merek, atau UMKM Anda? Kami siap mendengarkan dan berkolaborasi. Bersama Serasa Kreatif, mari kita bentuk masa depan cerah bagi UMKM Indonesia.'
                 : "Have an idea for your business, brand, or SME? We are ready to listen and collaborate. Together with Serasa Kreatif, let's shape a brighter future for Indonesian SMEs."}

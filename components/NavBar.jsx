@@ -29,6 +29,18 @@ export default function NavBar() {
     setIsMobileMenuOpen(nextState)
   }
 
+  const isActive = (href) => pathname === href || pathname.startsWith(`${href}/`)
+
+  // Close the mobile menu with Escape
+  useEffect(() => {
+    if (!isMobileMenuOpen) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') setIsMobileMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isMobileMenuOpen])
+
   const navLinks = [
     { name: dict?.nav?.portfolio || 'Portfolio', href: '/portfolio' },
     { name: dict?.nav?.services || 'Services', href: '/services' },
@@ -105,15 +117,16 @@ export default function NavBar() {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={isActive(link.href) ? 'page' : undefined}
               onClick={() => handleNavClick(link.name, link.href)}
               className={`rounded px-4 py-2 text-sm font-medium uppercase tracking-wider transition-colors ${
-                pathname === link.href
+                isActive(link.href)
                   ? isDarkNav
                     ? 'text-brand-teal underline underline-offset-4'
-                    : 'text-brand-pink underline underline-offset-4'
+                    : 'text-brand-pink-text underline underline-offset-4'
                   : isDarkNav
-                    ? 'hover:text-brand-teal text-white'
-                    : 'hover:text-brand-pink text-primary'
+                    ? 'text-white hover:text-brand-teal'
+                    : 'text-primary hover:text-brand-pink-text'
               }`}
             >
               {link.name}
@@ -125,11 +138,19 @@ export default function NavBar() {
               window.dispatchEvent(new CustomEvent('open-search'))
             }}
             className={`flex items-center gap-1.5 rounded px-3 py-2 text-sm font-medium uppercase tracking-wider transition-colors ${
-              isDarkNav ? 'hover:text-brand-teal text-white' : 'hover:text-brand-pink text-primary'
+              isDarkNav
+                ? 'text-white hover:text-brand-teal'
+                : 'text-primary hover:text-brand-pink-text'
             }`}
-            aria-label="Search"
+            aria-label={language === 'en' ? 'Search' : 'Cari'}
           >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              aria-hidden="true"
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -146,17 +167,17 @@ export default function NavBar() {
             onClick={() => handleLanguageToggle('navbar_desktop')}
             className={`flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
               isDarkNav
-                ? 'hover:border-brand-teal border-white/20 text-white'
-                : 'hover:border-brand-pink border-primary/10 text-primary'
+                ? 'border-white/20 text-white hover:border-brand-teal'
+                : 'border-primary/10 text-primary hover:border-brand-pink'
             }`}
-            aria-label="Switch language"
+            aria-label={language === 'en' ? 'Ganti ke Bahasa Indonesia' : 'Switch to English'}
           >
             <span
               className={
                 language === 'en'
                   ? isDarkNav
                     ? 'text-brand-teal'
-                    : 'text-brand-pink'
+                    : 'text-brand-pink-text'
                   : 'opacity-40'
               }
             >
@@ -168,7 +189,7 @@ export default function NavBar() {
                 language === 'id'
                   ? isDarkNav
                     ? 'text-brand-teal'
-                    : 'text-brand-pink'
+                    : 'text-brand-pink-text'
                   : 'opacity-40'
               }
             >
@@ -181,8 +202,8 @@ export default function NavBar() {
             onClick={() => handleNavClick('Contact CTA Button', '/contact')}
             className={`ml-4 rounded border-2 px-6 py-2 text-sm font-bold uppercase transition-colors ${
               isDarkNav
-                ? 'hover:border-brand-teal hover:bg-brand-teal border-white bg-white text-black hover:text-white'
-                : 'border-primary bg-primary hover:border-brand-teal hover:bg-brand-teal text-white'
+                ? 'border-white bg-white text-black hover:border-brand-teal hover:bg-brand-teal hover:text-white'
+                : 'border-primary bg-primary text-white hover:border-brand-teal hover:bg-brand-teal'
             }`}
           >
             {dict?.nav?.contact || 'Contact Us'}
@@ -192,7 +213,17 @@ export default function NavBar() {
         <button
           className="p-2 lg:hidden"
           onClick={handleMobileMenuToggle}
-          aria-label="Toggle mobile menu"
+          aria-label={
+            isMobileMenuOpen
+              ? language === 'en'
+                ? 'Close menu'
+                : 'Tutup menu'
+              : language === 'en'
+                ? 'Open menu'
+                : 'Buka menu'
+          }
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-menu"
         >
           <div className="flex h-5 w-6 flex-col justify-between">
             <span
@@ -210,21 +241,23 @@ export default function NavBar() {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div
-          className={`animate-fade-in mt-4 border-t border-gray-200 py-6 lg:hidden ${isDarkNav ? 'bg-primary' : 'bg-white'}`}
+          id="mobile-menu"
+          className={`mt-4 animate-fade-in border-t border-gray-200 py-6 lg:hidden ${isDarkNav ? 'bg-primary' : 'bg-white'}`}
         >
           <div className="container-custom flex flex-col space-y-4">
             {navLinks?.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive(link.href) ? 'page' : undefined}
                 className={`text-lg font-medium uppercase tracking-wider transition-colors ${
-                  pathname === link.href
+                  isActive(link.href)
                     ? isDarkNav
                       ? 'text-white'
                       : 'text-black'
                     : isDarkNav
-                      ? 'hover:text-brand-teal text-white'
-                      : 'hover:text-brand-pink text-gray-600'
+                      ? 'text-white hover:text-brand-teal'
+                      : 'text-gray-600 hover:text-brand-pink-text'
                 }`}
                 onClick={() => {
                   handleNavClick(link.name, link.href)
@@ -246,7 +279,13 @@ export default function NavBar() {
                   : 'border-black text-black hover:bg-black hover:text-white'
               }`}
             >
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg
+                aria-hidden="true"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -273,7 +312,7 @@ export default function NavBar() {
                 <span>Language:</span>
                 <span
                   className={
-                    language === 'en' ? 'text-brand-pink font-extrabold underline' : 'opacity-60'
+                    language === 'en' ? 'font-extrabold text-brand-pink underline' : 'opacity-60'
                   }
                 >
                   EN
@@ -281,7 +320,7 @@ export default function NavBar() {
                 <span className="opacity-30">|</span>
                 <span
                   className={
-                    language === 'id' ? 'text-brand-pink font-extrabold underline' : 'opacity-60'
+                    language === 'id' ? 'font-extrabold text-brand-pink underline' : 'opacity-60'
                   }
                 >
                   ID
@@ -293,8 +332,8 @@ export default function NavBar() {
               href="/contact"
               className={`px-6 py-3 text-center font-bold uppercase transition-colors ${
                 isDarkNav
-                  ? 'bg-white text-black hover:bg-red-600 hover:text-white'
-                  : 'bg-black text-white hover:bg-red-600 hover:text-white'
+                  ? 'bg-white text-black hover:bg-brand-pink-text hover:text-white'
+                  : 'bg-black text-white hover:bg-brand-pink-text hover:text-white'
               }`}
               onClick={() => {
                 handleNavClick('Mobile Contact CTA', '/contact')

@@ -22,8 +22,13 @@ export default function LayoutContent({ children }) {
   return (
     <LanguageProvider>
       <AnalyticsTracker />
+      <a href="#main" className="skip-link">
+        Lewati ke konten utama
+      </a>
       <NavBar />
-      <main>{children}</main>
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
       <Footer />
       <StickyWhatsApp />
       <CommandPalette />

@@ -116,7 +116,7 @@ export default function ClientLogos() {
                 <div key={key} className="logo-item">
                   <div className="flex h-14 w-full max-w-[130px] items-center justify-center transition-all duration-300">
                     {isFailed ? (
-                      <span className="text-center text-xs font-medium text-gray-400">
+                      <span className="text-center text-xs font-medium text-gray-600">
                         {client.name}
                       </span>
                     ) : (
@@ -143,7 +143,7 @@ export default function ClientLogos() {
                 <div key={key} className="logo-item">
                   <div className="flex h-14 w-full max-w-[130px] items-center justify-center transition-all duration-300">
                     {isFailed ? (
-                      <span className="text-center text-xs font-medium text-gray-400">
+                      <span className="text-center text-xs font-medium text-gray-600">
                         {client.name}
                       </span>
                     ) : (

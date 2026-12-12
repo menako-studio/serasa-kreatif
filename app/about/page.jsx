@@ -5,7 +5,7 @@ import { buildMetadata, IDS, SITE_URL } from '@/lib/seo'
 export const metadata = buildMetadata({
   title: 'Tentang Kami — Agensi Kreatif Bintaro',
   description:
-    'Kenali Serasa Kreatif, agensi kreatif & social media management di Bintaro, Tangerang Selatan. Tim profesional yang membantu UMKM & korporat tumbuh di era digital.',
+    'Kenali tim Serasa Kreatif, agensi kreatif dan social media management di Bintaro, Tangerang Selatan yang membantu UMKM dan korporat tumbuh.',
   path: '/about',
 })
 
