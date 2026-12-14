@@ -2,8 +2,11 @@
 
 import { useState } from 'react'
 import { trackForm } from '@/lib/analytics'
+import { useLanguage } from '@/components/LanguageContext'
 
 export default function PrintingContactForm() {
+  const { language } = useLanguage()
+  const isIndo = language === 'id'
   const [formData, setFormData] = useState({
     name: '',
     company: '',
@@ -104,7 +107,7 @@ Additional Notes: ${formData.notes || 'None'}
             htmlFor="name"
             className="mb-2 block text-sm font-bold uppercase tracking-wider text-gray-700"
           >
-            Contact Person *
+            {isIndo ? 'Nama Narahubung *' : 'Contact Person *'}
           </label>
           <input
             type="text"
@@ -114,7 +117,7 @@ Additional Notes: ${formData.notes || 'None'}
             value={formData.name}
             onChange={handleChange}
             className="w-full border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:ring-0"
-            placeholder="Your Name"
+            placeholder={isIndo ? 'Nama Anda' : 'Your Name'}
           />
         </div>
 
@@ -123,7 +126,7 @@ Additional Notes: ${formData.notes || 'None'}
             htmlFor="company"
             className="mb-2 block text-sm font-bold uppercase tracking-wider text-gray-700"
           >
-            Company Name *
+            {isIndo ? 'Nama Perusahaan *' : 'Company Name *'}
           </label>
           <input
             type="text"
@@ -133,7 +136,7 @@ Additional Notes: ${formData.notes || 'None'}
             value={formData.company}
             onChange={handleChange}
             className="w-full border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:ring-0"
-            placeholder="Your Company Name"
+            placeholder={isIndo ? 'Nama perusahaan Anda' : 'Your Company Name'}
           />
         </div>
       </div>
@@ -144,7 +147,7 @@ Additional Notes: ${formData.notes || 'None'}
             htmlFor="email"
             className="mb-2 block text-sm font-bold uppercase tracking-wider text-gray-700"
           >
-            Corporate Email *
+            {isIndo ? 'Email Perusahaan *' : 'Corporate Email *'}
           </label>
           <input
             type="email"
@@ -163,7 +166,7 @@ Additional Notes: ${formData.notes || 'None'}
             htmlFor="phone"
             className="mb-2 block text-sm font-bold uppercase tracking-wider text-gray-700"
           >
-            WhatsApp / Phone Number *
+            {isIndo ? 'WhatsApp / Nomor Telepon *' : 'WhatsApp / Phone Number *'}
           </label>
           <input
             type="tel"
@@ -184,7 +187,7 @@ Additional Notes: ${formData.notes || 'None'}
             htmlFor="category"
             className="mb-2 block text-sm font-bold uppercase tracking-wider text-gray-700"
           >
-            Product Category *
+            {isIndo ? 'Kategori Produk *' : 'Product Category *'}
           </label>
           <select
             id="category"
@@ -194,11 +197,25 @@ Additional Notes: ${formData.notes || 'None'}
             onChange={handleChange}
             className="w-full border border-gray-300 bg-white px-4 py-3 transition-all focus:border-primary focus:ring-0"
           >
-            <option value="stationery">Corporate Stationery (Cards, letterheads, envelopes)</option>
-            <option value="packaging">Custom Packaging & Corrugated Boxes</option>
-            <option value="collateral">Marketing Collateral (Brochures, flyers, catalogs)</option>
-            <option value="editorial">Books & Corporate Magazines</option>
-            <option value="custom">Other Custom Offset Printing</option>
+            <option value="stationery">
+              {isIndo
+                ? 'Alat Tulis Perusahaan (kartu nama, kop surat, amplop)'
+                : 'Corporate Stationery (Cards, letterheads, envelopes)'}
+            </option>
+            <option value="packaging">
+              {isIndo ? 'Kemasan Custom & Kotak Korugasi' : 'Custom Packaging & Corrugated Boxes'}
+            </option>
+            <option value="collateral">
+              {isIndo
+                ? 'Materi Pemasaran (brosur, flyer, katalog)'
+                : 'Marketing Collateral (Brochures, flyers, catalogs)'}
+            </option>
+            <option value="editorial">
+              {isIndo ? 'Buku & Majalah Perusahaan' : 'Books & Corporate Magazines'}
+            </option>
+            <option value="custom">
+              {isIndo ? 'Cetak Offset Custom Lainnya' : 'Other Custom Offset Printing'}
+            </option>
           </select>
         </div>
 
@@ -207,7 +224,7 @@ Additional Notes: ${formData.notes || 'None'}
             htmlFor="quantity"
             className="mb-2 block text-sm font-bold uppercase tracking-wider text-gray-700"
           >
-            Estimated Print Quantity *
+            {isIndo ? 'Estimasi Jumlah Cetak *' : 'Estimated Print Quantity *'}
           </label>
           <select
             id="quantity"
@@ -217,10 +234,18 @@ Additional Notes: ${formData.notes || 'None'}
             onChange={handleChange}
             className="w-full border border-gray-300 bg-white px-4 py-3 transition-all focus:border-primary focus:ring-0"
           >
-            <option value="500">500 pcs (Minimum Tier)</option>
-            <option value="1000">1,000 pcs (Standard Wholesale Tier)</option>
-            <option value="5000">5,000 pcs (Bulk Tier)</option>
-            <option value="10000">10,000+ pcs (Enterprise Tier)</option>
+            <option value="500">
+              {isIndo ? '500 pcs (Tier Minimum)' : '500 pcs (Minimum Tier)'}
+            </option>
+            <option value="1000">
+              {isIndo ? '1.000 pcs (Tier Grosir Standar)' : '1,000 pcs (Standard Wholesale Tier)'}
+            </option>
+            <option value="5000">
+              {isIndo ? '5.000 pcs (Tier Besar)' : '5,000 pcs (Bulk Tier)'}
+            </option>
+            <option value="10000">
+              {isIndo ? '10.000+ pcs (Tier Enterprise)' : '10,000+ pcs (Enterprise Tier)'}
+            </option>
           </select>
         </div>
       </div>
@@ -230,7 +255,9 @@ Additional Notes: ${formData.notes || 'None'}
           htmlFor="specs"
           className="mb-2 block text-sm font-bold uppercase tracking-wider text-gray-700"
         >
-          Printing Specifications (e.g. Dimensions, Paper Weight, Finishing)
+          {isIndo
+            ? 'Spesifikasi Cetak (mis. Dimensi, Gramatur Kertas, Finishing)'
+            : 'Printing Specifications (e.g. Dimensions, Paper Weight, Finishing)'}
         </label>
         <textarea
           id="specs"
@@ -239,7 +266,11 @@ Additional Notes: ${formData.notes || 'None'}
           value={formData.specs}
           onChange={handleChange}
           className="w-full resize-none border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:ring-0"
-          placeholder="E.g., A5 size, Art Paper 150gsm, Matte Lamination, Spot UV on cover..."
+          placeholder={
+            isIndo
+              ? 'Mis. ukuran A5, Art Paper 150gsm, Laminasi Doff, Spot UV di cover...'
+              : 'E.g., A5 size, Art Paper 150gsm, Matte Lamination, Spot UV on cover...'
+          }
         />
       </div>
 
@@ -248,7 +279,7 @@ Additional Notes: ${formData.notes || 'None'}
           htmlFor="notes"
           className="mb-2 block text-sm font-bold uppercase tracking-wider text-gray-700"
         >
-          Project Brief / Additional Notes
+          {isIndo ? 'Brief Proyek / Catatan Tambahan' : 'Project Brief / Additional Notes'}
         </label>
         <textarea
           id="notes"
@@ -257,21 +288,27 @@ Additional Notes: ${formData.notes || 'None'}
           value={formData.notes}
           onChange={handleChange}
           className="w-full resize-none border border-gray-300 px-4 py-3 transition-all focus:border-primary focus:ring-0"
-          placeholder="Describe your design readiness, targeted deadlines, or recurring printing needs..."
+          placeholder={
+            isIndo
+              ? 'Jelaskan kesiapan desain, target tenggat, atau kebutuhan cetak berulang Anda...'
+              : 'Describe your design readiness, targeted deadlines, or recurring printing needs...'
+          }
         />
       </div>
 
       {submitStatus === 'success' && (
         <div className="border border-green-200 bg-green-50 px-4 py-3 text-green-800">
-          Thank you! Your quotation request has been received. Our Specialist will reach out to you
-          within 24 hours.
+          {isIndo
+            ? 'Terima kasih! Permintaan penawaran Anda sudah kami terima. Spesialis kami akan menghubungi Anda dalam 24 jam.'
+            : 'Thank you! Your quotation request has been received. Our Specialist will reach out to you within 24 hours.'}
         </div>
       )}
 
       {submitStatus === 'error' && (
         <div className="border border-danger/20 bg-danger/5 px-4 py-3 text-danger">
-          An error occurred while sending your request. Please try again or contact us directly via
-          WhatsApp.
+          {isIndo
+            ? 'Terjadi kesalahan saat mengirim permintaan Anda. Silakan coba lagi atau hubungi kami langsung lewat WhatsApp.'
+            : 'An error occurred while sending your request. Please try again or contact us directly via WhatsApp.'}
         </div>
       )}
 
@@ -280,7 +317,13 @@ Additional Notes: ${formData.notes || 'None'}
         disabled={isSubmitting}
         className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {isSubmitting ? 'Sending Request...' : 'Request Custom Quote'}
+        {isSubmitting
+          ? isIndo
+            ? 'Mengirim Permintaan...'
+            : 'Sending Request...'
+          : isIndo
+            ? 'Minta Penawaran Custom'
+            : 'Request Custom Quote'}
       </button>
     </form>
   )

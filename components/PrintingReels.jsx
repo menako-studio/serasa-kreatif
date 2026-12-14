@@ -4,37 +4,45 @@ import { useState } from 'react'
 import SectionHeading from './SectionHeading'
 import SectionDescription from './SectionDescription'
 import { trackVideo } from '@/lib/analytics'
+import { useLanguage } from '@/components/LanguageContext'
 import LazyVideo from '@/components/LazyVideo'
 
 const printingReels = [
   {
     src: '/assets/videos/serasa-printing/serasa-printing.mp4',
     title: 'Precise & On-Time Printing Results',
+    titleId: 'Hasil Cetak Presisi & Tepat Waktu',
     copy: "Are your print results often messy or deadlines delayed? When print quality reflects your brand's professionalism.\n\nSerasa Printing is ready to be your trusted offset printing partner for:\n✅ Brochures\n✅ Catalogs\n✅ Company Profiles\n✅ Corporate Calendars\n\nNeater results, precise colors, and on-time execution.",
   },
   {
     src: '/assets/videos/serasa-printing/serasa-printing-1.mp4',
     title: "High Volume Print Doesn't Have to Be Expensive",
+    titleId: 'Cetak Volume Besar Tidak Harus Mahal',
     copy: "High volume print doesn't have to be expensive ✨\n\nWith offset printing, results remain sharp, neat, and color-consistent even in large quantities 👀\nAt Serasa Printing, you can print more cost-effectively without sacrificing quality.\n\nPerfect for catalogs, brochures, to your business promotional needs 🚀",
   },
   {
     src: '/assets/videos/serasa-printing/serasa-printing-2.mp4',
     title: 'Worry-Free Printing Solutions',
+    titleId: 'Solusi Cetak Tanpa Khawatir',
     copy: "Have you ever printed brochures, but the results didn't meet expectations?\n\nOff colors, thin materials, or insufficient quantity 😓\nTherefore, don't just choose any printing service. At Serasa Printing, you don't just print, you also get solutions:\n✔ Free pre-print consultation\n✔ Design assistance (just provide references)\n✔ Quality materials\n✔ Even for a 500 print run, we help bump it to 700 pcs",
   },
   {
     src: '/assets/videos/serasa-printing/serasa-printing-4.mp4',
     title: 'Precision & Efficiency in Die-Cutting',
+    titleId: 'Presisi & Efisiensi di Die-Cutting',
     copy: "Die-cutting over 700 different designs while minimizing defective results 💪☺️\n\nLet's stay enthusiastic! 🤗🤗",
   },
   {
     src: '/assets/videos/serasa-printing/serasa-printing-3.mp4',
     title: 'Custom Packaging Sample Tips',
+    titleId: 'Tips Sampel Kemasan Custom',
     copy: 'Simple tips & tricks for those making packaging samples before mass production.\n\nFor mass production, we use automated creasing machines 😄👍',
   },
 ]
 
 export default function PrintingReels() {
+  const { language } = useLanguage()
+  const isIndo = language === 'id'
   const [mutedStates, setMutedStates] = useState(new Array(printingReels.length).fill(true))
 
   const toggleMute = (index) => {
@@ -59,14 +67,16 @@ export default function PrintingReels() {
       <div className="container-custom relative z-10">
         {/* Section Heading */}
         <div className="mb-16 max-w-3xl">
-          <span className="text-brand-pink mb-3 block text-xs font-black uppercase tracking-[0.25em]">
-            Portfolio & Production
+          <span className="mb-3 block text-xs font-black uppercase tracking-[0.25em] text-brand-pink">
+            {isIndo ? 'Portofolio & Produksi' : 'Portfolio & Production'}
           </span>
-          <SectionHeading>OUR PRINTING SHOWCASE</SectionHeading>
+          <SectionHeading>
+            {isIndo ? 'SHOWCASE CETAK KAMI' : 'OUR PRINTING SHOWCASE'}
+          </SectionHeading>
           <SectionDescription className="text-neutral-600">
-            Take a peek at our offset production process, custom packaging sample tips & tricks, and
-            Serasa Printing&apos;s quality commitment directly through our video reels showcase
-            below.
+            {isIndo
+              ? 'Lihat sekilas proses produksi offset kami, tips & trik sampel kemasan custom, dan komitmen kualitas Serasa Printing langsung lewat showcase video reel di bawah ini.'
+              : "Take a peek at our offset production process, custom packaging sample tips & tricks, and Serasa Printing's quality commitment directly through our video reels showcase below."}
           </SectionDescription>
         </div>
 
@@ -124,7 +134,7 @@ export default function PrintingReels() {
                     </svg>
                   ) : (
                     <svg
-                      className="text-brand-teal h-4 w-4"
+                      className="h-4 w-4 text-brand-teal"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -143,8 +153,8 @@ export default function PrintingReels() {
               {/* Copy & Details */}
               <div className="mt-4 flex flex-grow flex-col justify-between p-2">
                 <div>
-                  <h4 className="group-hover:text-brand-pink text-primary font-sans text-sm font-black uppercase tracking-tight transition-colors duration-300">
-                    {reel.title}
+                  <h4 className="font-sans text-sm font-black uppercase tracking-tight text-primary transition-colors duration-300 group-hover:text-brand-pink">
+                    {isIndo ? reel.titleId : reel.title}
                   </h4>
                   <p className="mt-2 whitespace-pre-line text-xs font-medium leading-relaxed text-neutral-600">
                     {reel.copy}
