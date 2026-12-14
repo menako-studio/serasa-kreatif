@@ -73,7 +73,7 @@ export default function ServicesPageClient() {
       {/* CTA Section */}
       <section className="section-padding border-t border-white/10 bg-brand-teal py-20 text-white">
         <div className="container-custom text-center">
-          <h2 className="font-display mb-6 text-4xl font-bold text-primary md:text-5xl lg:text-6xl">
+          <h2 className="mb-6 text-4xl font-bold text-primary md:text-5xl lg:text-6xl">
             {isIndo ? 'Siap untuk Mulai?' : 'Ready to Start?'}
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-lg text-primary md:text-xl">

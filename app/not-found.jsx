@@ -19,13 +19,13 @@ export default function NotFound() {
       <main className="flex flex-1 flex-col items-start justify-center px-6 py-20 md:px-12 lg:px-16">
         <div className="w-full max-w-5xl">
           {/* 404 Number - Extra Large */}
-          <h1 className="font-display mb-8 text-[120px] font-black leading-none text-gray-900 md:text-[180px] lg:text-[240px]">
+          <h1 className="mb-8 text-[120px] font-black leading-none text-gray-900 md:text-[180px] lg:text-[240px]">
             404
           </h1>
 
           {/* Message */}
-          <div className="border-brand-teal mb-12 max-w-2xl border-l-4 pl-6">
-            <h2 className="font-display mb-4 text-3xl font-black uppercase leading-tight text-gray-900 md:text-4xl lg:text-5xl">
+          <div className="mb-12 max-w-2xl border-l-4 border-brand-teal pl-6">
+            <h2 className="mb-4 text-3xl font-black uppercase leading-tight text-gray-900 md:text-4xl lg:text-5xl">
               Page not found –
             </h2>
             <p className="text-lg leading-relaxed text-gray-700 md:text-xl lg:text-2xl">
@@ -52,13 +52,13 @@ function NavLink({ href, children }) {
   return (
     <Link
       href={href}
-      className="hover:border-brand-teal group flex items-center justify-between border-b border-gray-200 pb-4 transition-colors"
+      className="group flex items-center justify-between border-b border-gray-200 pb-4 transition-colors hover:border-brand-teal"
     >
-      <span className="group-hover:text-brand-teal text-xl font-bold uppercase tracking-wide transition-colors md:text-2xl">
+      <span className="text-xl font-bold uppercase tracking-wide transition-colors group-hover:text-brand-teal md:text-2xl">
         {children}
       </span>
       <svg
-        className="group-hover:text-brand-teal h-6 w-6 transition-transform group-hover:translate-x-2 md:h-8 md:w-8"
+        className="h-6 w-6 transition-transform group-hover:translate-x-2 group-hover:text-brand-teal md:h-8 md:w-8"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"

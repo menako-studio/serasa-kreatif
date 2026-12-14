@@ -47,7 +47,7 @@ function FeaturedWorkGrid({ works }) {
           <div className="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/10" />
           <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
             <div className="mb-2 text-xs uppercase tracking-widest text-white">{work.category}</div>
-            <h3 className="font-display mb-2 text-3xl font-black uppercase text-white md:text-4xl lg:text-5xl">
+            <h3 className="mb-2 text-3xl font-black uppercase text-white md:text-4xl lg:text-5xl">
               {work.title}
             </h3>
             <p className="text-sm text-white md:text-base">{work.subtitle}</p>
@@ -147,7 +147,7 @@ export default function PortfolioPageClient({ works }) {
       {/* Hero Section */}
       <section className="bg-white pb-20 pt-32 md:pt-40 lg:pt-44">
         <div className="container-custom">
-          <h1 className="font-display mb-16 font-black uppercase text-primary">
+          <h1 className="mb-16 font-black uppercase text-primary">
             {isIndo ? 'PORTOFOLIO' : 'PORTFOLIO'}
           </h1>
 
@@ -193,7 +193,7 @@ export default function PortfolioPageClient({ works }) {
       {/* Featured Work Section */}
       <section className="bg-brand-pink py-12">
         <div className="container-custom">
-          <h2 className="font-display mb-12 text-2xl font-bold uppercase text-white">
+          <h2 className="mb-12 text-2xl font-bold uppercase text-white">
             {isIndo ? 'KARYA PILIHAN' : 'FEATURED WORK'}
           </h2>
 
@@ -205,7 +205,7 @@ export default function PortfolioPageClient({ works }) {
       {/* Creative Reels Section */}
       <section className="border-t border-gray-200 bg-white py-16">
         <div className="container-custom">
-          <h2 className="font-display mb-4 text-3xl font-black uppercase text-primary">
+          <h2 className="mb-4 text-3xl font-black uppercase text-primary">
             {isIndo ? 'ARAHAN KREATIF & REELS' : 'CREATIVE DIRECTING & REELS'}
           </h2>
           <p className="mb-8 max-w-2xl text-lg text-neutral-600">
