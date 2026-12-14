@@ -1,9 +1,10 @@
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { caseStudies } from '@/lib/case-data'
+import { caseStudies, localizedCase } from '@/lib/case-data'
 import PortfolioVideoGrid from '@/components/PortfolioVideoGrid'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
+import { Lang } from '@/components/LanguageContext'
 import { buildMetadata, IDS, SITE_URL } from '@/lib/seo'
 
 export async function generateStaticParams() {
@@ -13,13 +14,16 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const caseStudy = caseStudies.find((study) => study.slug === params.slug)
+  const found = caseStudies.find((study) => study.slug === params.slug)
 
-  if (!caseStudy) {
+  if (!found) {
     return {
       title: 'Case Study Not Found',
     }
   }
+
+  // Metadata is Indonesian: it is the default language and what search engines index.
+  const caseStudy = localizedCase(found, 'id')
 
   // Capitalize each word of category for aesthetic titles
   const formattedCategory = caseStudy.category
@@ -76,9 +80,15 @@ export default function CaseDetailPage({ params }) {
     notFound()
   }
 
+  // Indonesian copy from `id`, English from the base fields; the language toggle picks one via Lang.
+  const copy = caseStudy.id || {}
+  const tags = copy.tags || caseStudy.tags
+  const pick = (key) => copy[key] ?? caseStudy[key]
+  const localizedTitle = localizedCase(caseStudy, 'id').title
+
   return (
     <div className="bg-black">
-      <CaseStudySchema caseStudy={caseStudy} />
+      <CaseStudySchema caseStudy={localizedCase(caseStudy, 'id')} />
       <BreadcrumbSchema
         items={[
           { name: 'Beranda', url: 'https://serasakreatif.id' },
@@ -90,7 +100,7 @@ export default function CaseDetailPage({ params }) {
       <section className="relative flex min-h-screen items-end bg-black pt-32">
         <Image
           src={caseStudy.imageBanner || caseStudy.image}
-          alt={caseStudy.title}
+          alt={localizedTitle}
           fill
           className="object-cover opacity-50"
           priority
@@ -106,7 +116,13 @@ export default function CaseDetailPage({ params }) {
               href="/portfolio"
               className="inline-flex items-center gap-2 text-sm uppercase tracking-wider text-white transition-colors hover:text-gray-300"
             >
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg
+                aria-hidden="true"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -114,18 +130,18 @@ export default function CaseDetailPage({ params }) {
                   d="M15 19l-7-7 7-7"
                 />
               </svg>
-              BACK TO PORTFOLIO
+              <Lang id="KEMBALI KE PORTOFOLIO" en="BACK TO PORTFOLIO" />
             </Link>
 
             {/* Category Tag */}
             <div className="inline-block w-fit border border-white/30 px-4 py-2 text-xs font-bold uppercase tracking-widest">
-              {caseStudy.category}
+              <Lang id={pick('category')} en={caseStudy.category} />
             </div>
           </div>
 
           {/* Title - Extra Large */}
           <h1 className="mb-4 text-4xl font-black uppercase leading-[0.95] tracking-tight text-brand-teal md:text-5xl lg:text-6xl xl:text-7xl">
-            {caseStudy.title}
+            <Lang id={pick('title')} en={caseStudy.title} />
           </h1>
 
           {/* Client Name */}
@@ -141,7 +157,9 @@ export default function CaseDetailPage({ params }) {
           {/* Meta Info Grid */}
           <div className="mb-12 grid gap-8 border-b border-gray-200 pb-12 md:grid-cols-3 md:gap-10">
             <div>
-              <h4 className="mb-2 text-xs font-bold uppercase tracking-widest">CLIENT</h4>
+              <h4 className="mb-2 text-xs font-bold uppercase tracking-widest">
+                <Lang id="KLIEN" en="CLIENT" />
+              </h4>
               <p className="text-xl font-black uppercase leading-tight text-primary md:text-2xl">
                 {caseStudy.client}
               </p>
@@ -149,13 +167,15 @@ export default function CaseDetailPage({ params }) {
             <div>
               <h4 className="mb-2 text-xs font-bold uppercase tracking-widest">TIMELINE</h4>
               <p className="text-xl font-black uppercase leading-tight text-primary md:text-2xl">
-                {caseStudy.timeline}
+                <Lang id={pick('timeline')} en={caseStudy.timeline} />
               </p>
             </div>
             <div>
-              <h4 className="mb-2 text-xs font-bold uppercase tracking-widest">OUR ROLE</h4>
+              <h4 className="mb-2 text-xs font-bold uppercase tracking-widest">
+                <Lang id="PERAN KAMI" en="OUR ROLE" />
+              </h4>
               <p className="text-xl font-black uppercase leading-tight text-primary md:text-2xl">
-                {caseStudy.role}
+                <Lang id={pick('role')} en={caseStudy.role} />
               </p>
             </div>
           </div>
@@ -163,7 +183,7 @@ export default function CaseDetailPage({ params }) {
           {/* Description */}
           <div className="max-w-3xl">
             <p className="text-lg leading-relaxed text-gray-700 md:text-xl md:leading-relaxed">
-              {caseStudy.description}
+              <Lang id={pick('description')} en={caseStudy.description} />
             </p>
           </div>
         </div>
@@ -173,15 +193,17 @@ export default function CaseDetailPage({ params }) {
       <section className="bg-primary py-16 text-white md:py-24">
         <div className="container-custom max-w-6xl">
           <h2 className="mb-12 text-3xl font-black uppercase text-brand-pink md:text-4xl lg:text-5xl">
-            KEY RESULTS
+            <Lang id="HASIL UTAMA" en="KEY RESULTS" />
           </h2>
           <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
             {caseStudy.metrics.map((metric, index) => (
               <div key={index}>
                 <div className="mb-2 text-4xl font-black leading-none text-brand-yellow md:text-5xl lg:text-5xl">
-                  {metric.value}
+                  <Lang id={copy.metrics?.[index]?.value ?? metric.value} en={metric.value} />
                 </div>
-                <div className="text-xs uppercase tracking-wider text-white">{metric.label}</div>
+                <div className="text-xs uppercase tracking-wider text-white">
+                  <Lang id={copy.metrics?.[index]?.label ?? metric.label} en={metric.label} />
+                </div>
               </div>
             ))}
           </div>
@@ -192,10 +214,10 @@ export default function CaseDetailPage({ params }) {
       <section className="bg-white py-16 md:py-24">
         <div className="container-custom max-w-4xl">
           <h2 className="mb-8 text-3xl font-black uppercase text-primary md:text-4xl lg:text-5xl">
-            THE CHALLENGE
+            <Lang id="TANTANGAN" en="THE CHALLENGE" />
           </h2>
           <p className="text-lg leading-relaxed text-primary md:text-xl md:leading-relaxed">
-            {caseStudy.challenge}
+            <Lang id={pick('challenge')} en={caseStudy.challenge} />
           </p>
         </div>
       </section>
@@ -205,7 +227,7 @@ export default function CaseDetailPage({ params }) {
         <section className="relative h-[60vh] min-h-[500px] md:h-[80vh]">
           <Image
             src={caseStudy.gallery[0]}
-            alt={`${caseStudy.client} — ${caseStudy.title} (dokumentasi proyek 1)`}
+            alt={`${caseStudy.client} — ${localizedTitle} (dokumentasi proyek 1)`}
             fill
             sizes="100vw"
             className="object-cover"
@@ -217,10 +239,10 @@ export default function CaseDetailPage({ params }) {
       <section className="bg-white py-16 md:py-24">
         <div className="container-custom max-w-4xl">
           <h2 className="mb-8 text-3xl font-black uppercase text-primary md:text-4xl lg:text-5xl">
-            OUR APPROACH
+            <Lang id="PENDEKATAN KAMI" en="OUR APPROACH" />
           </h2>
           <p className="text-lg leading-relaxed text-primary md:text-xl md:leading-relaxed">
-            {caseStudy.approach}
+            <Lang id={pick('approach')} en={caseStudy.approach} />
           </p>
         </div>
       </section>
@@ -234,7 +256,7 @@ export default function CaseDetailPage({ params }) {
             <div className="relative h-[50vh] min-h-[400px] md:h-[70vh]">
               <Image
                 src={caseStudy.gallery[1]}
-                alt={`${caseStudy.client} — ${caseStudy.title} (dokumentasi proyek 2)`}
+                alt={`${caseStudy.client} — ${localizedTitle} (dokumentasi proyek 2)`}
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover"
@@ -243,7 +265,7 @@ export default function CaseDetailPage({ params }) {
             <div className="relative h-[50vh] min-h-[400px] md:h-[70vh]">
               <Image
                 src={caseStudy.gallery[2]}
-                alt={`${caseStudy.client} — ${caseStudy.title} (dokumentasi proyek 3)`}
+                alt={`${caseStudy.client} — ${localizedTitle} (dokumentasi proyek 3)`}
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover"
@@ -253,14 +275,14 @@ export default function CaseDetailPage({ params }) {
         )
       )}
 
-      {/* The Results - Black */}
+      {/* The Results - Teal */}
       <section className="bg-brand-teal py-16 text-primary md:py-24">
         <div className="container-custom max-w-4xl">
           <h2 className="mb-8 text-3xl font-black uppercase text-primary md:text-4xl lg:text-5xl">
-            THE RESULTS
+            <Lang id="HASIL" en="THE RESULTS" />
           </h2>
           <p className="mb-10 text-lg leading-relaxed text-primary md:mb-12 md:text-xl md:leading-relaxed">
-            {caseStudy.results}
+            <Lang id={pick('results')} en={caseStudy.results} />
           </p>
 
           {/* Tags */}
@@ -270,7 +292,7 @@ export default function CaseDetailPage({ params }) {
                 key={index}
                 className="border border-primary px-3 py-1.5 text-xs font-bold uppercase tracking-wider"
               >
-                {tag}
+                <Lang id={tags[index] ?? tag} en={tag} />
               </span>
             ))}
           </div>
@@ -284,7 +306,7 @@ export default function CaseDetailPage({ params }) {
             <section key={index} className="relative h-[60vh] min-h-[500px] md:h-[80vh]">
               <Image
                 src={image}
-                alt={`${caseStudy.client} — ${caseStudy.title} (dokumentasi proyek ${index + 4})`}
+                alt={`${caseStudy.client} — ${localizedTitle} (dokumentasi proyek ${index + 4})`}
                 fill
                 sizes="100vw"
                 className="object-cover"
@@ -294,21 +316,23 @@ export default function CaseDetailPage({ params }) {
         </>
       )}
 
-      {/* CTA Section - Red Accent */}
+      {/* CTA Section - Pink Accent */}
       <section className="bg-brand-pink py-16 text-white md:py-24">
         <div className="container-custom max-w-3xl text-center">
           <h2 className="mb-6 text-3xl font-black uppercase leading-tight text-brand-yellow md:text-4xl lg:text-5xl">
-            WANT SIMILAR RESULTS?
+            <Lang id="INGIN HASIL SERUPA?" en="WANT SIMILAR RESULTS?" />
           </h2>
           <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed md:mb-10 md:text-lg">
-            Let&apos;s discuss how we can help your brand achieve its goals and transform your
-            digital presence.
+            <Lang
+              id="Mari diskusikan bagaimana kami dapat membantu brand Anda mencapai tujuannya dan mengubah kehadiran digital Anda."
+              en="Let's discuss how we can help your brand achieve its goals and transform your digital presence."
+            />
           </p>
           <Link
             href="/contact"
             className="inline-flex items-center border-2 border-white bg-white px-10 py-3 text-sm font-bold uppercase tracking-wider text-brand-pink-text transition-all hover:bg-transparent hover:text-white md:px-12 md:py-4"
           >
-            START PROJECT
+            <Lang id="MULAI PROYEK" en="START PROJECT" />
           </Link>
         </div>
       </section>

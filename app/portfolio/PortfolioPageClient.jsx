@@ -73,7 +73,16 @@ function readFiltersFromUrl() {
 function matches(work, { q, service, industry }) {
   if (q) {
     const query = q.toLowerCase()
-    const haystack = [work.client, work.caseTitle, work.category, ...(work.tags || [])]
+    // Search matches both languages, so an English or Indonesian query finds the same case study.
+    const haystack = [
+      work.client,
+      work.caseTitle,
+      work.caseTitleId,
+      work.category,
+      work.categoryId,
+      ...(work.tags || []),
+      ...(work.tagsId || []),
+    ]
     if (!haystack.some((v) => v && v.toLowerCase().includes(query))) return false
   }
   if (service && service.toLowerCase() !== 'all services') {
@@ -135,11 +144,11 @@ export default function PortfolioPageClient({ works }) {
         .map((work) => ({
           slug: work.slug,
           title: work.client,
-          subtitle: work.caseTitle,
+          subtitle: isIndo ? work.caseTitleId || work.caseTitle : work.caseTitle,
           image: work.image,
-          category: work.category,
+          category: isIndo ? work.categoryId || work.category : work.category,
         })),
-    [works, filters]
+    [works, filters, isIndo]
   )
 
   return (

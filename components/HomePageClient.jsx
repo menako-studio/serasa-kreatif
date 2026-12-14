@@ -9,17 +9,21 @@ import ServiceAccordionItem from '@/components/ServiceAccordionItem'
 import PrimaryButton from '@/components/PrimaryButton'
 import Link from 'next/link'
 import VideoShowcase from '@/components/VideoShowcase'
-import { caseStudies } from '@/lib/case-data'
+import { caseStudies, localizedCase } from '@/lib/case-data'
 import { useLanguage } from '@/components/LanguageContext'
 
-// Work showcase data - featured cases
-const workShowcase = caseStudies.slice(0, 4).map((study) => ({
-  slug: study.slug,
-  title: study.client,
-  category: study.category,
-  image: study.image,
-  description: study.description,
-}))
+// Work showcase data - featured cases, in the visitor's language
+const buildWorkShowcase = (language) =>
+  caseStudies.slice(0, 4).map((study) => {
+    const local = localizedCase(study, language)
+    return {
+      slug: study.slug,
+      title: study.client,
+      category: local.category,
+      image: study.image,
+      description: local.description,
+    }
+  })
 
 // Internal links to the SEO landing page + articles. These pages previously had no inbound links
 // from the nav, footer or homepage, so crawlers could only discover them through the sitemap.
@@ -75,6 +79,7 @@ export default function HomePageClient() {
   const [openAccordion, setOpenAccordion] = useState(null)
 
   const isIndo = language === 'id'
+  const workShowcase = buildWorkShowcase(language)
 
   const currentDict = dict || {}
   const servicesData = currentDict.services || {}

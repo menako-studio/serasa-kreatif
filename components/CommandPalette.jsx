@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import { caseStudies } from '@/lib/case-data'
+import { caseStudies, localizedCase } from '@/lib/case-data'
+import { useLanguage } from '@/components/LanguageContext'
 import { trackEngagement, trackSearch } from '@/lib/analytics'
 
 // Static page definitions
@@ -37,6 +38,7 @@ const PAGES = [
 ]
 
 export default function CommandPalette() {
+  const { language } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -48,7 +50,7 @@ export default function CommandPalette() {
   const searchItems = [
     ...PAGES,
     ...caseStudies.map((study) => ({
-      title: `${study.client} - ${study.title}`,
+      title: `${study.client} - ${localizedCase(study, language).title}`,
       url: `/portfolio/${study.slug}`,
       category: 'Portfolio / Project',
     })),
