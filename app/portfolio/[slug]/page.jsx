@@ -38,8 +38,9 @@ export async function generateMetadata({ params }) {
     description: `${formattedCategory}: ${caseStudy.description}`.slice(0, 160),
     path: `/portfolio/${caseStudy.slug}`,
     type: 'article',
+    // Each case study has its own generated share image (opengraph-image.jsx), with the title baked in.
     image: {
-      url: caseStudy.image,
+      url: `${SITE_URL}/portfolio/${caseStudy.slug}/opengraph-image`,
       width: 1200,
       height: 630,
       alt: `${caseStudy.client} — ${caseStudy.title}`,
