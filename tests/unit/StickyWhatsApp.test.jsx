@@ -30,6 +30,7 @@ describe('StickyWhatsApp analytics', () => {
     window.dataLayer = []
     window.gtag = vi.fn()
     window.open = vi.fn()
+    window.localStorage.clear()
   })
 
   it('never sends the visitor name or company to GA4 / the dataLayer', () => {
@@ -75,6 +76,25 @@ describe('StickyWhatsApp analytics', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument()
       fireEvent.keyDown(document, { key: 'Escape' })
       expect(screen.queryByRole('dialog')).toBeNull()
+    })
+
+    it('stays hidden after the visitor dismisses it, even after a reload', () => {
+      window.localStorage.clear()
+      const first = render(
+        <LanguageProvider>
+          <StickyWhatsApp />
+        </LanguageProvider>
+      )
+      fireEvent.click(screen.getByRole('button', { name: /sembunyikan widget chat/i }))
+      expect(screen.queryByRole('button', { name: /whatsapp/i })).toBeNull()
+      first.unmount()
+
+      render(
+        <LanguageProvider>
+          <StickyWhatsApp />
+        </LanguageProvider>
+      )
+      expect(screen.queryByRole('button', { name: /whatsapp/i })).toBeNull()
     })
 
     it('uses 16px+ inputs on mobile so iOS does not zoom the page on focus', () => {

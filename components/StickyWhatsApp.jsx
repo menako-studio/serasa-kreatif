@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation'
 import { trackEvent, trackEngagement } from '@/lib/analytics'
 import { useLanguage } from '@/components/LanguageContext'
 
+const DISMISSED_KEY = 'serasa-wa-widget-dismissed'
+
 export default function StickyWhatsApp() {
   const { language } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
@@ -19,6 +21,24 @@ export default function StickyWhatsApp() {
   const nameInputRef = useRef(null)
 
   const isIndo = language === 'id'
+
+  // Remember a dismissal across visits. Read after mount so server and client markup match.
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(DISMISSED_KEY) === '1') setIsDismissed(true)
+    } catch {
+      // Storage can be blocked (private mode, disabled cookies); the widget then just reappears.
+    }
+  }, [])
+
+  const dismiss = () => {
+    try {
+      window.localStorage.setItem(DISMISSED_KEY, '1')
+    } catch {
+      // Ignore: the dismissal still applies for this page view.
+    }
+    setIsDismissed(true)
+  }
 
   useEffect(() => {
     // Show tooltip after 5 seconds
@@ -246,7 +266,7 @@ export default function StickyWhatsApp() {
         {/* Simple Close Dismiss Button (only shows when window is closed) */}
         {!isOpen && (
           <button
-            onClick={() => setIsDismissed(true)}
+            onClick={dismiss}
             className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-primary text-white/50 transition-all hover:bg-white/5 hover:text-white"
             aria-label={isIndo ? 'Sembunyikan widget chat' : 'Hide chat widget'}
           >
