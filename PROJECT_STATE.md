@@ -71,7 +71,7 @@ serasa-kreatif/
 │   ├── StickyWhatsApp.jsx       # Floating WhatsApp call-to-action button & lead capture modal
 │   ├── StructuredData.jsx       # JSON-LD Schema markup for LocalBusiness, WebSite, FAQPage
 │   ├── BreadcrumbSchema.jsx     # JSON-LD Schema markup for BreadcrumbList
-│   └── ...                      # CaseStudyCard, WorkCard, CreativeReels, PrintingReels, etc.
+│   └── ...                      # WorkCard, CreativeReels, PrintingReels, etc.
 ├── lib/                         # Core Logic, CMS Clients & Datasets
 │   ├── analytics.js             # Centralized dual GA4 & GTM dataLayer dispatcher
 │   ├── case-data.js             # Static fallback dataset for portfolio & case studies
@@ -148,7 +148,7 @@ serasa-kreatif/
 | `video_interaction`                                   | `PrintingReels.jsx` / `CreativeReels.jsx`                      | Video reel play/pause/mute/unmute engagement.                                                                          |
 | `search`                                              | `CommandPalette.jsx` / `PortfolioFilters.jsx`                  | Debounced query searches with `search_term`, `results_count`.                                                          |
 | `language_change`                                     | `NavBar.jsx`                                                   | Indonesian / English toggling.                                                                                         |
-| `user_engagement`                                     | `PortfolioFilters.jsx`, `Hero.jsx`, `CaseStudyCard.jsx`        | UI filters, slide changes, accordion toggles.                                                                          |
+| `user_engagement`                                     | `PortfolioFilters.jsx`, `Hero.jsx`                             | UI filters, slide changes, accordion toggles.                                                                          |
 
 ---
 

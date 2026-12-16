@@ -6,11 +6,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useLanguage } from '@/components/LanguageContext'
 import { trackEngagement } from '@/lib/analytics'
+import PrimaryButton from '@/components/PrimaryButton'
 
 export default function Hero() {
   const { language, dict } = useLanguage()
   const hero = dict?.hero || {}
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
   const prefersReducedMotion = useReducedMotion()
 
   const handleSlideChange = (index) => {
@@ -82,13 +84,14 @@ export default function Hero() {
   // (Skipped entirely when the visitor prefers reduced motion: WCAG 2.2.2 — moving content that
   // starts automatically must be pausable, so we simply do not auto-advance for them.)
   useEffect(() => {
-    if (prefersReducedMotion) return
+    if (prefersReducedMotion || isPaused) return
     const timer = setInterval(() => {
       if (document.hidden) return
       setCurrentSlide((prev) => (prev + 1) % totalSlides)
     }, 6000)
+
     return () => clearInterval(timer)
-  }, [currentSlide, totalSlides, prefersReducedMotion])
+  }, [currentSlide, totalSlides, prefersReducedMotion, isPaused])
 
   // Mosaic hook items mapping to respective banner slide indices
   const mosaicItems = [
@@ -139,6 +142,30 @@ export default function Hero() {
   ]
 
   const activeSlide = slides[currentSlide]
+
+  const pauseButton = (
+    // WCAG 2.2.2: the slideshow auto-advances, so users need a way to stop it.
+    // Rendered in both indicator rows (mosaic and banner) so it is available on every slide.
+    <button
+      type="button"
+      onClick={() => setIsPaused((p) => !p)}
+      aria-pressed={isPaused}
+      aria-label={
+        isPaused
+          ? language === 'id'
+            ? 'Lanjutkan slideshow'
+            : 'Resume slideshow'
+          : language === 'id'
+            ? 'Jeda slideshow'
+            : 'Pause slideshow'
+      }
+      className="ml-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/30 text-white hover:border-white"
+    >
+      <span aria-hidden="true" className="text-[10px]">
+        {isPaused ? '▶' : '❚❚'}
+      </span>
+    </button>
+  )
 
   return (
     <MotionConfig reducedMotion="user">
@@ -196,6 +223,7 @@ export default function Hero() {
                         )}
                       </button>
                     ))}
+                    {pauseButton}
                   </div>
 
                   <h1 className="font-sans text-[2.5rem] font-black uppercase leading-[0.9] tracking-tighter md:text-[3.75rem] lg:text-[4.75rem] xl:text-[5.5rem] 2xl:text-[6.5rem]">
@@ -205,6 +233,17 @@ export default function Hero() {
                     <p className="max-w-md text-xs leading-relaxed text-white/80 sm:text-sm lg:text-base">
                       {hero.subhead}
                     </p>
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
+                    <PrimaryButton href="/contact" variant="onAccent">
+                      {hero.ctaPrimary || (language === 'id' ? 'Mulai Proyek' : 'Start Project')}
+                    </PrimaryButton>
+                    <Link
+                      href="/portfolio"
+                      className="inline-flex items-center rounded-lg border-2 border-white/60 px-8 py-4 font-bold uppercase text-white transition-colors duration-200 hover:border-white hover:bg-white hover:text-primary"
+                    >
+                      {hero.ctaSecondary || (language === 'id' ? 'Lihat Karya' : 'View Work')}
+                    </Link>
                   </div>
                 </motion.div>
 
@@ -343,6 +382,7 @@ export default function Hero() {
                       )}
                     </button>
                   ))}
+                  {pauseButton}
                 </div>
 
                 {/* Sleek Project Badge (replacing the large overlapping text headers) */}

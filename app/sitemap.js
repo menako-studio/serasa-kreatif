@@ -1,4 +1,5 @@
 import { caseStudies } from '@/lib/case-data'
+import { services } from '@/lib/copy-id'
 
 // lastModified is only emitted where we have a real date. Google ignores a sitemap's lastmod once it
 // has seen it be inaccurate, so the previous blanket made-up dates were worse than none.
@@ -10,6 +11,10 @@ export default function sitemap() {
     { path: '' },
     { path: '/services' },
     { path: '/services/printing' },
+    // One page per service category; slugs come from the same list that renders /services.
+    ...services.items
+      .filter((item) => item.slug)
+      .map((item) => ({ path: `/services/${item.slug}` })),
     { path: '/portfolio' },
     // Portfolio case studies are derived from the same data that generates the pages, so a new
     // case study can never be missing from the sitemap.

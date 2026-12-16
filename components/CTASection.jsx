@@ -9,13 +9,13 @@ export default function CTASection({
 }) {
   const bgClasses = {
     primary: 'bg-primary',
-    accent: 'bg-accent-cyan',
-    gradient: 'bg-gradient-to-r from-primary via-charcoal to-near-black',
+    accent: 'bg-brand-teal',
+    gradient: 'bg-gradient-to-r from-primary via-primary to-primary-dark',
   }
 
   const textClasses = {
     primary: 'text-white',
-    accent: 'text-near-black',
+    accent: 'text-primary',
     gradient: 'text-white',
   }
 
@@ -33,8 +33,8 @@ export default function CTASection({
               href={primaryCTA.href}
               className={`btn ${
                 background === 'accent'
-                  ? 'bg-near-black hover:bg-charcoal text-white'
-                  : 'bg-accent-cyan text-near-black hover:bg-opacity-90'
+                  ? 'bg-primary-dark text-white hover:bg-primary'
+                  : 'bg-brand-teal text-primary hover:bg-opacity-90'
               } hover:scale-105`}
             >
               {primaryCTA.text}
@@ -44,7 +44,7 @@ export default function CTASection({
                 href={secondaryCTA.href}
                 className={`btn ${
                   background === 'accent'
-                    ? 'border-near-black text-near-black hover:bg-near-black border-2 hover:text-white'
+                    ? 'border-2 border-primary-dark text-primary hover:bg-primary-dark hover:text-white'
                     : 'border-2 border-white text-white hover:bg-white hover:text-primary'
                 }`}
               >
