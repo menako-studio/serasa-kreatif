@@ -116,6 +116,7 @@ serasa-kreatif/
 4. **Server / Client Component Boundary:** Server Components handle initial metadata, canonical tags, Open Graph, Twitter cards, and JSON-LD; Client Components handle interactive UI and tracking hooks.
 5. **Dual-Source Content Fallback:** Content fetches attempt GROQ queries via Sanity CMS (`lib/sanity-queries.js`). If Sanity credentials are unconfigured or fail, systems fallback gracefully to static datasets in `lib/case-data.js`.
 6. **Token Bucket Rate Limiting:** Serverless route handler (`app/api/contact/route.js`) enforces an in-memory token bucket rate limiter (3 req/min in prod, 20 in dev/test) with standard headers (`X-RateLimit-Limit`, `Retry-After`).
+7. **Contact Handler Failure Rules:** `app/api/contact/route.js` never reports success for a lead it did not hand to Resend (except in local development without a key). Invalid input gets 400, a missing key 503, a Resend failure or 6 s timeout 502. Server failures go to Sentry as a code only, never with form values. Turnstile is enforced only when both of its keys are set. Covered by `tests/unit/contactApi.test.js`.
 
 ---
 
