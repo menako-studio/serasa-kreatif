@@ -30,7 +30,8 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-primary-dark bg-primary text-white">
-      <div className="container-custom py-12">
+      {/* The extra space at the bottom keeps the floating WhatsApp icon off the legal links */}
+      <div className="container-custom pb-28 pt-12">
         <div className="mb-12 grid grid-cols-2 gap-8 md:grid-cols-3">
           {/* Contact Info */}
           <div>
@@ -48,6 +49,23 @@ export default function Footer() {
                   className="transition-colors hover:text-accent"
                 >
                   +62 812-8897-1453
+                </TrackedLink>
+              </p>
+              <p className="text-white">
+                <TrackedLink
+                  href={`https://api.whatsapp.com/send?phone=6281288971453&text=${encodeURIComponent(
+                    isIndo
+                      ? 'Halo Serasa Kreatif, saya ingin konsultasi.'
+                      : "Hello Serasa Kreatif, I'd like a consultation."
+                  )}`}
+                  type="whatsapp"
+                  label="footer_whatsapp"
+                  location="footer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-accent"
+                >
+                  {isIndo ? 'Chat via WhatsApp' : 'Chat on WhatsApp'}
                 </TrackedLink>
               </p>
               <p className="text-white">

@@ -68,7 +68,7 @@ serasa-kreatif/
 │   ├── Footer.jsx               # Global footer with social, career & direct conversion tracking
 │   ├── PortfolioFilters.jsx     # Client filter bar synced with URL SearchParams & tracking
 │   ├── PortfolioVideoGrid.jsx   # Dynamic grid for portfolio items & video preview
-│   ├── StickyWhatsApp.jsx       # Floating WhatsApp call-to-action button & lead capture modal
+│   ├── StickyWhatsApp.jsx       # Floating WhatsApp link; its message names the service or page
 │   ├── StructuredData.jsx       # JSON-LD Schema markup for LocalBusiness, WebSite, FAQPage
 │   ├── BreadcrumbSchema.jsx     # JSON-LD Schema markup for BreadcrumbList
 │   └── ...                      # WorkCard, CreativeReels, PrintingReels, etc.
@@ -117,7 +117,7 @@ serasa-kreatif/
 5. **Dual-Source Content Fallback:** Content fetches attempt GROQ queries via Sanity CMS (`lib/sanity-queries.js`). If Sanity credentials are unconfigured or fail, systems fallback gracefully to static datasets in `lib/case-data.js`.
 6. **Token Bucket Rate Limiting:** Serverless route handler (`app/api/contact/route.js`) enforces an in-memory token bucket rate limiter (3 req/min in prod, 20 in dev/test) with standard headers (`X-RateLimit-Limit`, `Retry-After`).
 7. **Contact Handler Failure Rules:** `app/api/contact/route.js` never reports success for a lead it did not hand to Resend (except in local development without a key). Invalid input gets 400, a missing key 503, a Resend failure or 6 s timeout 502. Server failures go to Sentry as a code only, never with form values. Turnstile is enforced only when both of its keys are set. Covered by `tests/unit/contactApi.test.js`.
-8. **Lead Form Rules (browser):** Both lead forms post through `sendLead` in `lib/leadForm.js` (12 s limit, longer than the API's own 9 s), render `components/TurnstileWidget.jsx`, and show `components/FormFailure.jsx` on any failure, with a WhatsApp button that carries the typed content. That button must not become a link or a `TrackedLink`: GA4 would record the visitor's details from its address. Covered by `tests/unit/leadForms.test.jsx`.
+8. **Lead Form Rules (browser):** Both lead forms post through `sendLead` in `lib/leadForm.js` (12 s limit, longer than the API's own 9 s), render `components/TurnstileWidget.jsx`, and show `components/FormFailure.jsx` on any failure, with a WhatsApp button that carries the typed content. That button must not become a link or a `TrackedLink`: GA4 would record the visitor's details from its address. Both forms keep `method="post"`, so a visitor who sends before React is ready does not put their details in the address. Service pages link to `/contact?layanan=<slug>`, which `ContactForm` reads from `window.location` to preselect the service. Covered by `tests/unit/leadForms.test.jsx`.
 
 ---
 
@@ -142,8 +142,8 @@ serasa-kreatif/
 | `generate_lead`                                       | `trackForm('contact_form'/'printing_contact_form', 'success')` | Primary standard GA4 conversion event for completed lead capture.                                                      |
 | `contact_form_attempt` / `success` / `error`          | `ContactForm.jsx`                                              | Full funnel tracking for general agency inquiries with `budget`.                                                       |
 | `printing_contact_form_attempt` / `success` / `error` | `PrintingContactForm.jsx`                                      | B2B printing quotation funnel tracking with `category`, `quantity`.                                                    |
-| `whatsapp_chat_start`                                 | `StickyWhatsApp.jsx`, `FormFailure.jsx`                        | Visitor opened WhatsApp from the popup or failed form (intent, NOT a `generate_lead`). No PII is sent: GA4 forbids it. |
-| `whatsapp_click`                                      | `TrackedLink` / `StickyWhatsApp`                               | Outbound WhatsApp conversion clicks.                                                                                   |
+| `whatsapp_chat_start`                                 | `StickyWhatsApp.jsx`, `FormFailure.jsx`                        | Visitor opened WhatsApp from its icon or a failed form (intent, NOT a `generate_lead`). No PII is sent: GA4 forbids it |
+| `whatsapp_click`                                      | `TrackedLink`                                                  | Outbound WhatsApp conversion clicks.                                                                                   |
 | `phone_call_click`                                    | `TrackedLink` / `ContactInfoItem`                              | Direct `tel:` phone call clicks.                                                                                       |
 | `email_inquiry_click`                                 | `TrackedLink` / `ContactInfoItem`                              | Direct `mailto:` email inquiry clicks.                                                                                 |
 | `outbound_click`                                      | `TrackedLink`                                                  | External social, review, and maps links.                                                                               |

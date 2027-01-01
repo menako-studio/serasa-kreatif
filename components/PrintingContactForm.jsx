@@ -49,6 +49,7 @@ Additional Notes: ${formData.notes || 'None'}
       company: formData.company,
       email: formData.email,
       phone: formData.phone,
+      service: 'Cetak Offset & Kemasan B2B',
       budget: 'B2B Printing Quote', // Tagging the budget field
       message: combinedMessage,
     }
@@ -77,8 +78,10 @@ Additional Notes: ${formData.notes || 'None'}
   const isSubmitDisabled = isSubmitting || (isCaptchaRequired() && !captcha.token)
   const failure = submitStatus !== 'success' && (captcha.failed ? 'captcha' : submitStatus)
 
+  // method="post": if the visitor sends before React is ready, the browser submits the form itself and
+  // would otherwise put their details in the address
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form method="post" onSubmit={handleSubmit} className="space-y-6">
       <div className="grid gap-6 md:grid-cols-2">
         <div>
           <label

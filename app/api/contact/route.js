@@ -26,7 +26,15 @@ if (process.env.RESEND_API_KEY && process.env.RESEND_API_KEY.trim() !== '') {
 const destEmail = process.env.CONTACT_EMAIL || 'serasakreatif.id@gmail.com'
 
 // Generous on purpose: the forms have no maxLength, and a rejected visitor only sees a generic error
-const MAX_LENGTH = { name: 200, company: 200, email: 254, phone: 100, budget: 50, message: 50000 }
+const MAX_LENGTH = {
+  name: 200,
+  company: 200,
+  email: 254,
+  phone: 100,
+  service: 200,
+  budget: 50,
+  message: 50000,
+}
 
 // Stricter than the check that accepts a lead: Resend refuses the whole email if replyTo is malformed,
 // and "?" or "&" in a mailto: link could add recipients
@@ -121,7 +129,7 @@ export async function POST(request) {
     if (!fields) {
       return NextResponse.json({ error: 'Missing or invalid fields' }, { status: 400 })
     }
-    const { name, company, email, phone, budget, message } = fields
+    const { name, company, email, phone, service, budget, message } = fields
 
     // Turnstile needs both keys. Without the site key no visitor can get a token, so requiring one
     // would reject every lead.
@@ -197,6 +205,10 @@ export async function POST(request) {
                 <tr>
                   <td style="padding: 6px 0; font-weight: bold;">Phone:</td>
                   <td style="padding: 6px 0;"><a href="tel:${phoneHtml}">${phoneHtml}</a></td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; font-weight: bold;">Service:</td>
+                  <td style="padding: 6px 0;">${escapeHtml(service) || '-'}</td>
                 </tr>
                 <tr>
                   <td style="padding: 6px 0; font-weight: bold;">Budget:</td>

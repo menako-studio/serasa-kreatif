@@ -1,91 +1,104 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { renderToString } from 'react-dom/server'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import StickyWhatsApp from '@/components/StickyWhatsApp'
 import { LanguageProvider } from '@/components/LanguageContext'
 
-vi.mock('next/navigation', () => ({
-  usePathname: () => '/services',
-}))
+const nav = vi.hoisted(() => ({ pathname: '/' }))
+vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname }))
 
-const NAME = 'Budi Santoso Unik'
-const COMPANY = 'PT Rahasia Sekali'
-
-function submitLeadForm() {
-  render(
+function show(pathname, query = '') {
+  nav.pathname = pathname
+  window.history.replaceState(null, '', pathname + query)
+  return render(
     <LanguageProvider>
       <StickyWhatsApp />
     </LanguageProvider>
   )
-  fireEvent.click(screen.getByRole('button', { name: /whatsapp/i }))
-  fireEvent.change(screen.getByPlaceholderText(/alex wijaya/i), { target: { value: NAME } })
-  fireEvent.change(screen.getByPlaceholderText(/pt maju jaya/i), { target: { value: COMPANY } })
-  fireEvent.change(screen.getByPlaceholderText(/kebutuhan bisnis/i), {
-    target: { value: 'Butuh konten Instagram' },
-  })
-  fireEvent.click(screen.getByRole('button', { name: /kirim ke whatsapp/i }))
 }
+const link = () => screen.getByRole('link', { name: /whatsapp/i })
+const message = () => new URL(link().href).searchParams.get('text')
 
-describe('StickyWhatsApp analytics', () => {
-  beforeEach(() => {
-    window.dataLayer = []
-    window.gtag = vi.fn()
-    window.open = vi.fn()
+beforeEach(() => {
+  window.dataLayer = []
+  window.gtag = vi.fn()
+})
+
+afterEach(() => {
+  document.cookie = 'lang=; max-age=0; path=/'
+  window.localStorage?.clear()
+  window.history.replaceState(null, '', '/')
+  vi.useRealTimers()
+})
+
+describe('StickyWhatsApp', () => {
+  it('opens WhatsApp in one tap, without a form in between', () => {
+    show('/services')
+    expect(link().href).toMatch(/^https:\/\/api\.whatsapp\.com\/send\?phone=6281288971453&text=/)
+    expect(link()).toHaveAttribute('target', '_blank')
+    expect(link()).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(fireEvent.click(link())).toBe(true) // false would mean that the link was blocked
+    expect(screen.queryByRole('textbox')).toBeNull()
   })
 
-  it('never sends the visitor name or company to GA4 / the dataLayer', () => {
-    submitLeadForm()
-
-    const sent = JSON.stringify([window.dataLayer, window.gtag.mock.calls])
-    expect(sent).not.toContain(NAME)
-    expect(sent).not.toContain(COMPANY)
+  it('never covers the page with a prompt and cannot be dismissed by accident', () => {
+    vi.useFakeTimers()
+    const { container } = show('/blog')
+    act(() => vi.advanceTimersByTime(60000))
+    expect(container.children).toHaveLength(1)
+    expect(container.firstChild).toBe(link())
+    expect(container).toHaveTextContent(/^$/)
+    expect(screen.queryByRole('button')).toBeNull()
   })
 
-  it('records opening WhatsApp as a chat start, not as a generate_lead conversion', () => {
-    submitLeadForm()
+  it.each([
+    [
+      '/services/branding',
+      '',
+      'Halo Serasa Kreatif, saya ingin konsultasi tentang Branding & Positioning.',
+    ],
+    [
+      '/services/branding',
+      '?lang=en',
+      "Hello Serasa Kreatif, I'd like to discuss Brand Building & Positioning.",
+    ],
+    [
+      '/portfolio',
+      '',
+      'Halo Serasa Kreatif, saya ingin konsultasi. Saya sedang melihat serasakreatif.id/portfolio',
+    ],
+    [
+      '/portfolio',
+      '?lang=en',
+      "Hello Serasa Kreatif, I'd like a consultation. I'm looking at serasakreatif.id/portfolio",
+    ],
+    ['/', '', 'Halo Serasa Kreatif, saya ingin konsultasi. Saya sedang melihat serasakreatif.id/'],
+  ])('tells the team where the visitor is: %s%s', (pathname, query, expected) => {
+    show(pathname, query)
+    expect(message()).toBe(expected)
+    expect(link()).toHaveAccessibleName(query ? 'Chat on WhatsApp' : 'Chat via WhatsApp')
+  })
 
-    const events = window.dataLayer.map((e) => e.event)
-    expect(events).toContain('whatsapp_chat_start')
-    expect(events).not.toContain('generate_lead')
-    expect(window.open).toHaveBeenCalledWith(
-      expect.stringContaining('api.whatsapp.com/send'),
-      '_blank',
-      'noopener,noreferrer'
+  it('leaves the page out of the server HTML, where a 404 is called /_not-found', () => {
+    nav.pathname = '/_not-found'
+    const html = renderToString(
+      <LanguageProvider>
+        <StickyWhatsApp />
+      </LanguageProvider>
     )
+    expect(html).toContain('api.whatsapp.com')
+    expect(html).not.toContain('_not-found')
   })
 
-  describe('accessibility', () => {
-    function openPanel() {
-      render(
-        <LanguageProvider>
-          <StickyWhatsApp />
-        </LanguageProvider>
-      )
-      fireEvent.click(screen.getByRole('button', { name: /whatsapp/i }))
-    }
+  it('records a chat start with the page, not a generate_lead conversion', () => {
+    show('/portfolio')
+    fireEvent.click(link())
+    expect(window.dataLayer).toEqual([
+      { event: 'whatsapp_chat_start', event_category: 'Lead', page_path: '/portfolio' },
+    ])
+  })
 
-    it('associates every field with its label', () => {
-      openPanel()
-      expect(screen.getByLabelText(/nama anda/i)).toBeInTheDocument()
-      expect(screen.getByLabelText(/nama perusahaan/i)).toBeInTheDocument()
-      expect(screen.getByLabelText(/pesan/i)).toBeInTheDocument()
-    })
-
-    it('exposes the panel as a dialog that Escape closes', () => {
-      openPanel()
-      expect(screen.getByRole('dialog')).toBeInTheDocument()
-      fireEvent.keyDown(document, { key: 'Escape' })
-      expect(screen.queryByRole('dialog')).toBeNull()
-    })
-
-    it('uses 16px+ inputs on mobile so iOS does not zoom the page on focus', () => {
-      openPanel()
-      for (const el of [
-        screen.getByLabelText(/nama anda/i),
-        screen.getByLabelText(/nama perusahaan/i),
-        screen.getByLabelText(/pesan/i),
-      ]) {
-        expect(el.className).toMatch(/\btext-base\b/)
-      }
-    })
+  it('stays away from the contact page, which has its own WhatsApp button', () => {
+    expect(show('/contact').container).toBeEmptyDOMElement()
   })
 })

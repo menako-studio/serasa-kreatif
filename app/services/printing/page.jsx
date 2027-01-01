@@ -46,6 +46,17 @@ function PrintingServiceSchema() {
   )
 }
 
+function PrintingWhatsAppLink({ idText, enText, ...props }) {
+  const link = (text) => (
+    <TrackedLink
+      href={`https://api.whatsapp.com/send?phone=6281288971453&text=${encodeURIComponent(text)}`}
+      type="whatsapp"
+      {...props}
+    />
+  )
+  return <Lang id={link(idText)} en={link(enText)} />
+}
+
 export default function SerasaPrintingPage() {
   return (
     <div className="bg-white text-neutral-900 antialiased">
@@ -101,16 +112,16 @@ export default function SerasaPrintingPage() {
                 >
                   <Lang id="Minta Penawaran Perusahaan" en="Get Corporate Quotation" />
                 </Link>
-                <TrackedLink
-                  href="https://api.whatsapp.com/send?phone=6281288971453&text=Hello%20Serasa%20Printing%2C%20I%20would%20like%20to%20consult%20about%20our%20company%27s%20B2B%20printing%20needs."
-                  type="whatsapp"
+                <PrintingWhatsAppLink
+                  idText="Halo Serasa Printing, saya ingin konsultasi kebutuhan cetak perusahaan kami."
+                  enText="Hello Serasa Printing, I would like to consult about our company's B2B printing needs."
                   label="printing_hero_whatsapp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center border-2 border-white px-8 py-4 font-bold uppercase text-white transition-all duration-300 hover:bg-white hover:text-primary"
                 >
                   <Lang id="Konsultasi dengan Spesialis" en="Consult with Specialist" />
-                </TrackedLink>
+                </PrintingWhatsAppLink>
                 <TrackedLink
                   href="https://www.instagram.com/serasaprinting/"
                   type="instagram"
@@ -592,14 +603,14 @@ export default function SerasaPrintingPage() {
                     <Lang id="Dukungan Langsung" en="Direct Support" />
                   </h4>
                   <div className="space-y-4">
-                    <TrackedLink
-                      href="https://api.whatsapp.com/send?phone=6281288971453&text=Hello%20Serasa%20Printing%2C%20I%20would%20like%20to%20request%20a%20printing%20price%20list."
-                      type="whatsapp"
+                    <PrintingWhatsAppLink
+                      idText="Halo Serasa Printing, saya ingin minta daftar harga cetak."
+                      enText="Hello Serasa Printing, I would like to request a printing price list."
                       label="printing_direct_support_whatsapp"
                       className="flex items-center gap-2 text-lg font-black text-primary underline underline-offset-4 transition-colors hover:text-brand-teal"
                     >
                       +62 812-8897-1453 (WhatsApp)
-                    </TrackedLink>
+                    </PrintingWhatsAppLink>
                     <TrackedLink
                       href="https://www.instagram.com/serasaprinting/"
                       type="instagram"

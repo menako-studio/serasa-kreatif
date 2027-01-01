@@ -95,6 +95,16 @@ describe('sending the lead', () => {
     expectNoSecretsWritten()
   })
 
+  it('tells the team which service the visitor wants', async () => {
+    const post = await loadApi()
+    await post({ ...lead, service: 'Branding & <b>Positioning</b>' })
+    expect(sentEmails()[0].html).toMatch(
+      /Service:<\/td>\s*<td[^>]*>Branding &amp; &lt;b&gt;Positioning&lt;\/b&gt;<\/td>/
+    )
+    await post()
+    expect(sentEmails()[1].html).toMatch(/Service:<\/td>\s*<td[^>]*>-<\/td>/)
+  })
+
   it('limits one visitor to 3 requests per minute', async () => {
     const post = await loadApi()
     for (let i = 0; i < 3; i++) expect((await post()).status).toBe(200)

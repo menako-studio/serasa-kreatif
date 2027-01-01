@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { trackForm } from '@/lib/analytics'
 import { sendLead } from '@/lib/leadForm'
 import FormFailure from '@/components/FormFailure'
@@ -13,6 +13,7 @@ const EMPTY_FORM = {
   company: '',
   email: '',
   phone: '',
+  service: '',
   budget: '',
   message: '',
 }
@@ -28,6 +29,15 @@ export default function ContactForm() {
 
   const isIndo = language === 'id'
   const cDict = dict?.contact || {}
+  // Printing is the one service without a slug
+  const services = dict.services.items.map(({ slug = 'printing', title }) => ({ slug, title }))
+
+  // Service pages link here with ?layanan=<slug>. Read from window.location because useSearchParams()
+  // and searchParams would stop this page from being prerendered.
+  useEffect(() => {
+    const service = new URLSearchParams(window.location.search).get('layanan')
+    if (service) setFormData((prev) => ({ ...prev, service }))
+  }, [])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -37,7 +47,8 @@ export default function ContactForm() {
     const details = { budget: formData.budget }
     trackForm('contact_form', 'attempt', details)
 
-    const error = await sendLead(formData, captcha.token)
+    const service = services.find(({ slug }) => slug === formData.service)?.title
+    const error = await sendLead({ ...formData, service }, captcha.token)
 
     setIsSubmitting(false)
     setAttempt((prev) => prev + 1)
@@ -61,8 +72,10 @@ export default function ContactForm() {
   const isSubmitDisabled = isSubmitting || (isCaptchaRequired() && !captcha.token)
   const failure = submitStatus !== 'success' && (captcha.failed ? 'captcha' : submitStatus)
 
+  // method="post": if the visitor sends before React is ready, the browser submits the form itself and
+  // would otherwise put their details in the address
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form method="post" onSubmit={handleSubmit} className="space-y-6">
       <div className="grid gap-6 md:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block text-sm font-medium text-gray-700">
@@ -132,6 +145,26 @@ export default function ContactForm() {
             placeholder="+62 812 xxxx xxxx"
           />
         </div>
+      </div>
+
+      <div>
+        <label htmlFor="service" className="mb-2 block text-sm font-medium text-gray-700">
+          {isIndo ? 'Layanan yang diminati (opsional)' : 'Service of interest (optional)'}
+        </label>
+        <select
+          id="service"
+          name="service"
+          value={formData.service}
+          onChange={handleChange}
+          className="w-full rounded-lg border border-gray-300 px-4 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-primary"
+        >
+          <option value="">{isIndo ? 'Pilih layanan' : 'Select a service'}</option>
+          {services.map(({ slug, title }) => (
+            <option key={slug} value={slug}>
+              {title}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div>
