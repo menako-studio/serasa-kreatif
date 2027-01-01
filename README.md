@@ -64,10 +64,17 @@ SANITY_API_TOKEN=your_api_token
 RESEND_API_KEY=re_xxxxxxxxx
 CONTACT_EMAIL=recipient@example.com
 
+# Cloudflare Turnstile (optional, see the note below)
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+
 # Analytics
 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 NEXT_PUBLIC_GTM_ID=GTM-NKKPT23S
 ```
+
+- **`RESEND_API_KEY` is required in production.** Without it both contact forms answer 503 and show an error. This also applies to Vercel previews, Docker and `npm start`. With `npm run dev` the lead is only printed to the terminal.
+- **Set both Turnstile keys or neither**, and rebuild after changing the site key. With both set, every form that posts to `/api/contact` must send a token.
 
 ### 4. Run development server
 

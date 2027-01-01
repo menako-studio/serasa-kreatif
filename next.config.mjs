@@ -6,6 +6,12 @@ const nextConfig = {
   // Vercel deployment is unaffected by this setting
   output: 'standalone',
 
+  // Bake the key in even when empty, so /api/contact sees the same value as the browser bundle.
+  // Otherwise a key added only at runtime (Docker) makes the API demand a token no form can send.
+  env: {
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '',
+  },
+
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
