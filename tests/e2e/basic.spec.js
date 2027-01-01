@@ -69,6 +69,26 @@ test.describe('Contact Form', () => {
     await expect(page.getByText(/thank you|terima kasih/i)).toBeVisible({ timeout: 15000 })
   })
 
+  for (const path of ['/contact', '/services/printing']) {
+    test(`should offer WhatsApp when ${path} cannot send`, async ({ page }) => {
+      await page.route(
+        (url) => url.pathname.endsWith('/api/contact'),
+        (route) => route.fulfill({ status: 503, json: { error: 'down' } })
+      )
+      await page.goto(`http://localhost:3000${path}`)
+
+      await page.locator('#name').fill('Test User')
+      await page.locator('#company').fill('Test Company')
+      await page.locator('#email').fill('test@example.com')
+      await page.locator('#phone').fill('+62 812 3456 7890')
+      if (path === '/contact') await page.locator('#message').fill('Ini pesan uji')
+      await page.locator('button[type="submit"]').click()
+
+      await expect(page.getByRole('button', { name: 'Kirim lewat WhatsApp' })).toBeVisible()
+      await expect(page.locator('#name')).toHaveValue('Test User')
+    })
+  }
+
   test('should show validation errors for empty required fields', async ({ page }) => {
     await page.goto('http://localhost:3000/contact')
 

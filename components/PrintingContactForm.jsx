@@ -2,33 +2,39 @@
 
 import { useState } from 'react'
 import { trackForm } from '@/lib/analytics'
+import { sendLead } from '@/lib/leadForm'
+import FormFailure from '@/components/FormFailure'
 import { useLanguage } from '@/components/LanguageContext'
+import TurnstileWidget, { NO_CAPTCHA_TOKEN, isCaptchaRequired } from '@/components/TurnstileWidget'
+
+const EMPTY_FORM = {
+  name: '',
+  company: '',
+  email: '',
+  phone: '',
+  category: 'packaging', // default category
+  quantity: '1000',
+  specs: '',
+  notes: '',
+}
 
 export default function PrintingContactForm() {
   const { language } = useLanguage()
   const isIndo = language === 'id'
-  const [formData, setFormData] = useState({
-    name: '',
-    company: '',
-    email: '',
-    phone: '',
-    category: 'packaging', // default category
-    quantity: '1000',
-    specs: '',
-    notes: '',
-  })
+  const [formData, setFormData] = useState(EMPTY_FORM)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState('idle')
+  // null, 'success' or the reason that sendLead gave
+  const [submitStatus, setSubmitStatus] = useState(null)
+  const [captcha, setCaptcha] = useState(NO_CAPTCHA_TOKEN)
+  const [attempt, setAttempt] = useState(0)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
-    setSubmitStatus('idle')
+    setSubmitStatus(null)
 
-    trackForm('printing_contact_form', 'attempt', {
-      category: formData.category,
-      quantity: formData.quantity,
-    })
+    const details = { category: formData.category, quantity: formData.quantity }
+    trackForm('printing_contact_form', 'attempt', details)
 
     // Package the printing-specific fields into the message field expected by /api/contact
     const combinedMessage = `
@@ -47,48 +53,16 @@ Additional Notes: ${formData.notes || 'None'}
       message: combinedMessage,
     }
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload),
-      })
+    const error = await sendLead(payload, captcha.token)
 
-      if (response.ok) {
-        setSubmitStatus('success')
-        trackForm('printing_contact_form', 'success', {
-          category: formData.category,
-          quantity: formData.quantity,
-        })
-        setFormData({
-          name: '',
-          company: '',
-          email: '',
-          phone: '',
-          category: 'packaging',
-          quantity: '1000',
-          specs: '',
-          notes: '',
-        })
-      } else {
-        setSubmitStatus('error')
-        trackForm('printing_contact_form', 'error', {
-          category: formData.category,
-          quantity: formData.quantity,
-          error_type: 'bad_response',
-        })
-      }
-    } catch (error) {
-      setSubmitStatus('error')
-      trackForm('printing_contact_form', 'error', {
-        category: formData.category,
-        quantity: formData.quantity,
-        error_type: error?.message || 'network_error',
-      })
-    } finally {
-      setIsSubmitting(false)
+    setIsSubmitting(false)
+    setAttempt((prev) => prev + 1)
+    setSubmitStatus(error || 'success')
+    if (error) {
+      trackForm('printing_contact_form', 'error', { ...details, error_type: error })
+    } else {
+      setFormData(EMPTY_FORM)
+      trackForm('printing_contact_form', 'success', details)
     }
   }
 
@@ -97,7 +71,11 @@ Additional Notes: ${formData.notes || 'None'}
       ...prev,
       [e.target.name]: e.target.value,
     }))
+    setSubmitStatus((prev) => (prev === 'success' ? null : prev))
   }
+
+  const isSubmitDisabled = isSubmitting || (isCaptchaRequired() && !captcha.token)
+  const failure = submitStatus !== 'success' && (captcha.failed ? 'captcha' : submitStatus)
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -113,6 +91,7 @@ Additional Notes: ${formData.notes || 'None'}
             type="text"
             id="name"
             name="name"
+            autoComplete="name"
             required
             value={formData.name}
             onChange={handleChange}
@@ -132,6 +111,7 @@ Additional Notes: ${formData.notes || 'None'}
             type="text"
             id="company"
             name="company"
+            autoComplete="organization"
             required
             value={formData.company}
             onChange={handleChange}
@@ -153,6 +133,7 @@ Additional Notes: ${formData.notes || 'None'}
             type="email"
             id="email"
             name="email"
+            autoComplete="email"
             required
             value={formData.email}
             onChange={handleChange}
@@ -172,6 +153,7 @@ Additional Notes: ${formData.notes || 'None'}
             type="tel"
             id="phone"
             name="phone"
+            autoComplete="tel"
             required
             value={formData.phone}
             onChange={handleChange}
@@ -296,25 +278,25 @@ Additional Notes: ${formData.notes || 'None'}
         />
       </div>
 
+      <TurnstileWidget key={attempt} onChange={setCaptcha} />
+
       {submitStatus === 'success' && (
-        <div className="border border-green-200 bg-green-50 px-4 py-3 text-green-800">
+        <div
+          role="status"
+          aria-live="polite"
+          className="border border-green-200 bg-green-50 px-4 py-3 text-green-800"
+        >
           {isIndo
             ? 'Terima kasih! Permintaan penawaran Anda sudah kami terima. Spesialis kami akan menghubungi Anda dalam 24 jam.'
             : 'Thank you! Your quotation request has been received. Our Specialist will reach out to you within 24 hours.'}
         </div>
       )}
 
-      {submitStatus === 'error' && (
-        <div className="border border-danger/20 bg-danger/5 px-4 py-3 text-danger">
-          {isIndo
-            ? 'Terjadi kesalahan saat mengirim permintaan Anda. Silakan coba lagi atau hubungi kami langsung lewat WhatsApp.'
-            : 'An error occurred while sending your request. Please try again or contact us directly via WhatsApp.'}
-        </div>
-      )}
+      {failure && <FormFailure reason={failure} formName="printing_contact_form" />}
 
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isSubmitDisabled}
         className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isSubmitting
