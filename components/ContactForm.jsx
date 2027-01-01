@@ -1,136 +1,52 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { trackForm } from '@/lib/analytics'
+import { sendLead } from '@/lib/leadForm'
+import FormFailure from '@/components/FormFailure'
 import { useLanguage } from '@/components/LanguageContext'
+import TurnstileWidget, { NO_CAPTCHA_TOKEN, isCaptchaRequired } from '@/components/TurnstileWidget'
+
+const EMPTY_FORM = {
+  name: '',
+  company: '',
+  email: '',
+  phone: '',
+  budget: '',
+  message: '',
+}
 
 export default function ContactForm() {
   const { language, dict } = useLanguage()
-  const [formData, setFormData] = useState({
-    name: '',
-    company: '',
-    email: '',
-    phone: '',
-    budget: '',
-    message: '',
-  })
+  const [formData, setFormData] = useState(EMPTY_FORM)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState('idle')
-  const [turnstileToken, setTurnstileToken] = useState('')
+  // null, 'success' or the reason that sendLead gave
+  const [submitStatus, setSubmitStatus] = useState(null)
+  const [captcha, setCaptcha] = useState(NO_CAPTCHA_TOKEN)
+  const [attempt, setAttempt] = useState(0)
 
   const isIndo = language === 'id'
   const cDict = dict?.contact || {}
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
-
-  useEffect(() => {
-    if (!siteKey) return
-
-    let widgetId = null
-
-    const renderTurnstile = () => {
-      if (window.turnstile) {
-        widgetId = window.turnstile.render('#turnstile-container', {
-          sitekey: siteKey,
-          callback: (token) => {
-            setTurnstileToken(token)
-          },
-          'expired-callback': () => {
-            setTurnstileToken('')
-          },
-          'error-callback': () => {
-            setTurnstileToken('')
-          },
-        })
-      }
-    }
-
-    if (!window.turnstile) {
-      let script = document.querySelector('script[src*="challenges.cloudflare.com"]')
-      if (!script) {
-        script = document.createElement('script')
-        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-        script.async = true
-        script.defer = true
-        document.head.appendChild(script)
-      }
-      script.addEventListener('load', renderTurnstile)
-    } else {
-      renderTurnstile()
-    }
-
-    return () => {
-      if (widgetId !== null && window.turnstile) {
-        try {
-          window.turnstile.remove(widgetId)
-        } catch (e) {
-          console.warn('Failed to clean up Turnstile widget:', e)
-        }
-      }
-    }
-  }, [siteKey])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
-    setSubmitStatus('idle')
+    setSubmitStatus(null)
 
-    trackForm('contact_form', 'attempt', {
-      company: formData.company,
-      budget: formData.budget,
-    })
+    const details = { budget: formData.budget }
+    trackForm('contact_form', 'attempt', details)
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(turnstileToken ? { 'X-Turnstile-Token': turnstileToken } : {}),
-        },
-        body: JSON.stringify(formData),
-      })
+    const error = await sendLead(formData, captcha.token)
 
-      if (response.ok) {
-        setSubmitStatus('success')
-        trackForm('contact_form', 'success', {
-          company: formData.company,
-          budget: formData.budget,
-        })
-        setFormData({
-          name: '',
-          company: '',
-          email: '',
-          phone: '',
-          budget: '',
-          message: '',
-        })
-        setTurnstileToken('')
-        if (window.turnstile) {
-          window.turnstile.reset('#turnstile-container')
-        }
-      } else {
-        setSubmitStatus('error')
-        trackForm('contact_form', 'error', {
-          company: formData.company,
-          budget: formData.budget,
-          error_type: 'bad_response',
-        })
-        if (window.turnstile) {
-          window.turnstile.reset('#turnstile-container')
-        }
-      }
-    } catch (error) {
-      setSubmitStatus('error')
-      trackForm('contact_form', 'error', {
-        company: formData.company,
-        budget: formData.budget,
-        error_type: error?.message || 'network_error',
-      })
-      if (window.turnstile) {
-        window.turnstile.reset('#turnstile-container')
-      }
-    } finally {
-      setIsSubmitting(false)
+    setIsSubmitting(false)
+    setAttempt((prev) => prev + 1)
+    setSubmitStatus(error || 'success')
+    if (error) {
+      trackForm('contact_form', 'error', { ...details, error_type: error })
+    } else {
+      setFormData(EMPTY_FORM)
+      trackForm('contact_form', 'success', details)
     }
   }
 
@@ -139,9 +55,11 @@ export default function ContactForm() {
       ...prev,
       [e.target.name]: e.target.value,
     }))
+    setSubmitStatus((prev) => (prev === 'success' ? null : prev))
   }
 
-  const isSubmitDisabled = isSubmitting || (!!siteKey && !turnstileToken)
+  const isSubmitDisabled = isSubmitting || (isCaptchaRequired() && !captcha.token)
+  const failure = submitStatus !== 'success' && (captcha.failed ? 'captcha' : submitStatus)
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -256,12 +174,7 @@ export default function ContactForm() {
         />
       </div>
 
-      {/* Cloudflare Turnstile Captcha */}
-      {siteKey && (
-        <div className="flex justify-center py-2">
-          <div id="turnstile-container" />
-        </div>
-      )}
+      <TurnstileWidget key={attempt} onChange={setCaptcha} />
 
       {submitStatus === 'success' && (
         <div
@@ -275,16 +188,7 @@ export default function ContactForm() {
         </div>
       )}
 
-      {submitStatus === 'error' && (
-        <div
-          role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800"
-        >
-          {isIndo
-            ? 'Terjadi kesalahan. Silakan coba lagi atau hubungi kami lewat WhatsApp.'
-            : 'An error occurred. Please try again or contact us via WhatsApp.'}
-        </div>
-      )}
+      {failure && <FormFailure reason={failure} formName="contact_form" className="rounded-lg" />}
 
       <button
         type="submit"

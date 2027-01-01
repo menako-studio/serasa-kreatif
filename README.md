@@ -74,7 +74,7 @@ NEXT_PUBLIC_GTM_ID=GTM-NKKPT23S
 ```
 
 - **`RESEND_API_KEY` is required in production.** Without it both contact forms answer 503 and show an error. This also applies to Vercel previews, Docker and `npm start`. With `npm run dev` the lead is only printed to the terminal.
-- **Set both Turnstile keys or neither**, and rebuild after changing the site key. With both set, every form that posts to `/api/contact` must send a token.
+- **Set both Turnstile keys or neither**, and rebuild after changing the site key. With both set, `/api/contact` refuses a form without a token, so every form that posts there must render `components/TurnstileWidget.jsx`.
 
 ### 4. Run development server
 

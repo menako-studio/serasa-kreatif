@@ -37,7 +37,7 @@ export default function PortfolioFilters({
             }
             value={currentFilters.q || ''}
             onChange={handleSearchChange}
-            className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-primary placeholder-gray-400 focus:border-brand-teal"
+            className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-primary placeholder-gray-400 focus:border-brand-teal md:text-sm"
           />
         </div>
       </div>
@@ -50,7 +50,7 @@ export default function PortfolioFilters({
             aria-label="Filter Service"
             value={currentFilters.service?.toUpperCase() || 'ALL SERVICES'}
             onChange={(e) => handleFilterChange('service', e.target.value)}
-            className="w-full cursor-pointer appearance-none rounded-lg border border-white bg-brand-teal px-4 py-3 text-sm uppercase tracking-wider text-white transition-colors hover:border-gray-500"
+            className="w-full cursor-pointer appearance-none rounded-lg border border-white bg-brand-teal px-4 py-3 text-base uppercase tracking-wider text-white transition-colors hover:border-gray-500 md:text-sm"
           >
             {filterOptions.services.map((opt) => (
               <option key={opt} value={opt} className="bg-brand-teal text-white">
@@ -76,7 +76,7 @@ export default function PortfolioFilters({
             aria-label="Filter Industry"
             value={currentFilters.industry?.toUpperCase() || 'ALL INDUSTRIES'}
             onChange={(e) => handleFilterChange('industry', e.target.value)}
-            className="w-full cursor-pointer appearance-none rounded-lg border border-white bg-brand-teal px-4 py-3 text-sm uppercase tracking-wider text-white transition-colors hover:border-gray-500"
+            className="w-full cursor-pointer appearance-none rounded-lg border border-white bg-brand-teal px-4 py-3 text-base uppercase tracking-wider text-white transition-colors hover:border-gray-500 md:text-sm"
           >
             {filterOptions.industries.map((opt) => (
               <option key={opt} value={opt} className="bg-brand-teal text-white">
