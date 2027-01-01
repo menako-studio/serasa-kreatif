@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
+import TrackedLink from '@/components/TrackedLink'
 import { buildMetadata, IDS, SITE_URL } from '@/lib/seo'
 
 export const metadata = buildMetadata({
@@ -171,14 +172,17 @@ export default function ArticleApaItuAgensiKreatif() {
                 Diskusikan kebutuhan branding dan strategi media sosial Anda bersama tim ahli dari
                 Serasa Kreatif Bintaro.
               </p>
-              <a
+              <TrackedLink
                 href="https://api.whatsapp.com/send?phone=6281288971453&text=Halo%20Serasa%20Kreatif%2C%20saya%20membaca%20artikel%20apa-itu-agensi-kreatif%20dan%20ingin%20konsultasi."
+                type="whatsapp"
+                label="blog_apa_itu_agensi_kreatif"
+                location="blog_article"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block bg-brand-teal px-6 py-3 text-sm font-bold uppercase text-primary hover:bg-brand-accent"
               >
                 Hubungi Kami via WhatsApp
-              </a>
+              </TrackedLink>
             </div>
           </article>
 

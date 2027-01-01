@@ -89,6 +89,14 @@ test.describe('Contact Form', () => {
     })
   }
 
+  test('should carry the service from its page into the form', async ({ page }) => {
+    await page.goto('http://localhost:3000/services/iklan-digital')
+    await page.getByRole('link', { name: 'Konsultasi gratis', exact: true }).click()
+
+    await expect(page).toHaveURL(/\/contact\?layanan=iklan-digital$/)
+    await expect(page.locator('#service')).toHaveValue('iklan-digital')
+  })
+
   test('should show validation errors for empty required fields', async ({ page }) => {
     await page.goto('http://localhost:3000/contact')
 

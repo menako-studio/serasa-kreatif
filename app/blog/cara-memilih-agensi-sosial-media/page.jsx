@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
+import TrackedLink from '@/components/TrackedLink'
 import { buildMetadata, IDS, SITE_URL } from '@/lib/seo'
 
 export const metadata = buildMetadata({
@@ -159,14 +160,17 @@ export default function ArticleCaraMemilihAgensi() {
                 Kami siap mendengarkan tantangan bisnis Anda dan memberikan rekomendasi strategi
                 media sosial yang transparan.
               </p>
-              <a
+              <TrackedLink
                 href="https://api.whatsapp.com/send?phone=6281288971453&text=Halo%20Serasa%20Kreatif%2C%20saya%20membaca%20artikel%207%20tips%20memilih%20agensi%20dan%20inisiatif%20diskusi."
+                type="whatsapp"
+                label="blog_cara_memilih_agensi"
+                location="blog_article"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block bg-brand-teal px-6 py-3 text-sm font-bold uppercase text-primary hover:bg-brand-accent"
               >
                 Mulai Diskusi via WhatsApp
-              </a>
+              </TrackedLink>
             </div>
           </article>
 

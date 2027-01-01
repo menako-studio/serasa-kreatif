@@ -56,7 +56,7 @@ export default function ServiceDetailClient({ slug }) {
                   ? 'Ingin tahu apakah layanan ini cocok untuk bisnis Anda?'
                   : 'Not sure if this fits your business?'}
               </p>
-              <PrimaryButton href="/contact">
+              <PrimaryButton href={`/contact?layanan=${slug}`}>
                 {isIndo ? 'Konsultasi gratis' : 'Free consultation'}
               </PrimaryButton>
             </div>

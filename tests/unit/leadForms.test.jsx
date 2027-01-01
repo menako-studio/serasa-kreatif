@@ -109,7 +109,7 @@ describe.each(forms)('%s form', (kind, Form, values, buttonName) => {
     contact: [{ budget: '25M - 50M' }, ['25M - 50M'], { budget: '' }],
     printing: [
       { category: 'editorial', quantity: '5000' },
-      ['EDITORIAL', '5000', 'B2B Printing Quote'],
+      ['EDITORIAL', '5000', 'B2B Printing Quote', '>Cetak Offset &amp; Kemasan B2B</td>'],
       { category: 'packaging', quantity: '1000' },
     ],
   }[kind]
@@ -274,6 +274,11 @@ describe.each(forms)('%s form', (kind, Form, values, buttonName) => {
     expect(field('phone')).toBeRequired() // the API refuses a lead without it
     for (const el of document.querySelectorAll('[required]'))
       expect(el.labels[0]).not.toHaveTextContent(/opsional|optional/i)
+  })
+
+  it('keeps personal data out of the address when sent before the page is ready', () => {
+    show(Form)
+    expect(document.querySelector('form')).toHaveAttribute('method', 'post')
   })
 
   describe('with Turnstile', () => {
@@ -461,6 +466,61 @@ it('sends the budget to WhatsApp in words: "10M" reads as 10 billion in Indonesi
   fireEvent.click(submitButton())
   fireEvent.click(await screen.findByRole('button', { name: /whatsapp/i }))
   expect(whatsAppText()).toContain('10 - 25 Juta')
+})
+
+describe('service of interest', () => {
+  const values = { ...visitor, message: 'Halo' }
+
+  it.each([
+    ['?layanan=iklan-digital', 'Iklan Digital &amp; Digital Marketing', /^Layanan/, /^Pilih/],
+    ['?layanan=iklan-digital&lang=en', 'Digital Marketing &amp; Ads', /^Service/, /^Select/],
+  ])(
+    'arrives from the service page and reaches the team: %s',
+    async (query, title, label, placeholder) => {
+      window.history.replaceState(null, '', `/contact${query}`)
+      await setup()
+      show(ContactForm)
+      expect(field('service')).toHaveValue('iklan-digital')
+      expect(field('service').labels[0]).toHaveTextContent(label)
+      expect(field('service').options[0]).toHaveTextContent(placeholder)
+      fill(values)
+      fireEvent.click(submitButton())
+      await screen.findByRole('status')
+      expect(emails()[0]).toContain(`>${title}</td>`)
+    }
+  )
+
+  it('goes along to WhatsApp when sending fails', async () => {
+    window.history.replaceState(null, '', '/contact?layanan=branding')
+    await setup()
+    browserFetch = () => Promise.reject(new TypeError('Failed to fetch'))
+    show(ContactForm)
+    fill(values)
+    fireEvent.click(submitButton())
+    fireEvent.click(await screen.findByRole('button', { name: /whatsapp/i }))
+    expect(whatsAppText()).toContain('\nLayanan yang diminati: Branding & Positioning\n')
+  })
+
+  it.each(['', '?layanan=%3Cb%3Etidak-ada'])(
+    'stays optional and offers every service: "%s"',
+    async (query) => {
+      window.history.replaceState(null, '', `/contact${query}`)
+      await setup()
+      show(ContactForm)
+      expect(field('service')).not.toBeRequired()
+      expect(field('service')).toHaveDisplayValue('Pilih layanan')
+      expect(field('service').options).toHaveLength(7)
+      fill(values)
+      fireEvent.click(submitButton())
+      await screen.findByRole('status')
+      expect(emails()[0]).toMatch(/Service:<\/td>\s*<td[^>]*>-<\/td>/)
+
+      fill({ ...values, service: 'printing' })
+      fireEvent.click(submitButton())
+      await screen.findByRole('status')
+      expect(emails()[1]).toContain('>Cetak Offset &amp; Kemasan B2B</td>')
+    }
+  )
 })
 
 it('uses 16px portfolio filters on phones so iOS does not zoom the page on focus', () => {
