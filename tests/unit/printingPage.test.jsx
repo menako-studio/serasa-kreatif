@@ -23,6 +23,9 @@ describe('Printing page language', () => {
   })
   afterEach(() => {
     window.history.pushState({}, '', '/')
+    // ?lang=en is remembered, so it would leak into the next test
+    document.cookie = 'lang=; max-age=0; path=/'
+    window.localStorage?.clear()
   })
 
   it('renders Indonesian by default (crawlers and the first visit)', () => {
